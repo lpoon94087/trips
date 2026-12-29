@@ -1,2 +1,0 @@
-// Confirmation numbers, encrypted (AES-GCM, PBKDF2). The passcode is not in this repo.
-window.PRIVATE = {"salt":"VxvrquerKXVcP1w9ZvZJUw==","iv":"zIftm5qn4jxGwxZX","iter":600000,"ct":"QJgsg/unUwK7k6vat7pIkrpb2Yfh3WN43wmvjkmZXrdiDw+PqyvyAYFH/kgnWYDeFpra62Cp1UPXAo5x5G51U3WQUtgclEcVO3/2Ml3sdUSPnJqc6A8KkNunHyJh/5PQqGRgLmXIuWvLWWqaLg9XhTsvFSj329/GvqwlsTnyUj1hSi9n3xNDJzjLegb+Bt8NvPM4fbv83ZtxQzYfhhYqP+MkwqURwCMOACbmQhdNuQWqFzBt06+FuzT9aEuV2gKstaIBYKQ1TRn8yldMHIx7p7tvVvMhNzepaubIvkxWoYQTK+gQ9Ml3QsxfGJxf3NXak6jQICE0WNdlKF3z0NhmViHZeeZLjVvyKaJgVxtbQUk="};

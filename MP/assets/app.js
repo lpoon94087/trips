@@ -318,7 +318,6 @@
         '<p class="when">' + (isT ? "Tonight. " : "") + when + "</p>" +
         "<h2>" + esc(s.name) + '</h2><p class="area">' + esc(s.area) + "</p>" +
         '<div class="times"><div><small>Check-in</small><strong>' + esc(s.in) + "</strong></div><div><small>Check-out</small><strong>" + esc(s.out) + "</strong></div></div>" +
-        '<div class="conf" data-conf="' + s.id + '" hidden></div>' +
         "<ul>" + s.notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul>" +
         '<p class="addr-jp" lang="' + s.lang + '">' + esc(s.addrLocal) + '</p><p class="addr-en">' + esc(s.addrEn) + "</p>" +
         '<div class="btn-row"><button class="btn" type="button" data-taxi="' + s.id + '">Show to taxi driver</button>' +
@@ -354,63 +353,13 @@
     if (st) setTimeout(function () { st.scrollIntoView(); }, 50);
   }
 
-  // ---------- confirmation numbers (encrypted in private.js; passcode kept on this device) ----------
-  function initPrivate() {
-    var box = document.getElementById("unlock"), P = window.PRIVATE;
-    if (!box || !P) return;
-    var KEY = "jk27-passcode";
-    function bytes(s) { return Uint8Array.from(atob(s), function (ch) { return ch.charCodeAt(0); }); }
-    function decrypt(code) {
-      return crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]).then(function (k) {
-        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(P.salt), iterations: P.iter, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      }).then(function (k) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(P.iv) }, k, bytes(P.ct)); })
-        .then(function (d) { return JSON.parse(new TextDecoder().decode(d)); });
-    }
-    function show(d) {
-      document.querySelectorAll("[data-conf]").forEach(function (el) {
-        var n = d.hotels[el.dataset.conf];
-        el.hidden = !n;
-        el.innerHTML = "<small>Confirmation number</small><strong>" + esc(n || "") + "</strong>";
-      });
-      var c = document.getElementById("conf-list");
-      if (c) c.innerHTML = '<h3 class="sub">Hotels</h3><ul class="linklist">' + STAYS.map(function (s) {
-        return '<li><span class="meal">' + esc(s.name) + "</span><strong>" + esc(d.hotels[s.id] || "") + "</strong></li>";
-      }).join("") + '</ul><h3 class="sub">Spare bookings to cancel</h3><ul class="linklist">' + d.cancel.map(function (x) {
-        return '<li><span class="meal">' + esc(x[0]) + "</span><strong>" + esc(x[1]) + "</strong></li>";
-      }).join("") + "</ul>";
-      box.innerHTML = '<button type="button" class="btn ghost small">Hide confirmation numbers</button>';
-      box.querySelector("button").addEventListener("click", function () {
-        try { localStorage.removeItem(KEY); } catch (e) {}
-        document.querySelectorAll("[data-conf]").forEach(function (el) { el.hidden = true; el.innerHTML = ""; });
-        if (c) c.innerHTML = "";
-        form("");
-      });
-    }
-    function form(msg) {
-      box.innerHTML = '<form><label for="passcode">Enter the passcode to show confirmation numbers</label><div class="unlock-row">' +
-        '<input id="passcode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn" type="submit">Show</button></div>' +
-        '<p class="unlock-msg" role="alert">' + esc(msg) + "</p></form>";
-      box.querySelector("form").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var code = box.querySelector("input").value.toLowerCase().replace(/[^a-z0-9]/g, "");
-        if (!code) return;
-        decrypt(code).then(function (d) {
-          try { localStorage.setItem(KEY, code); } catch (e2) {}
-          show(d);
-        }).catch(function () { box.querySelector(".unlock-msg").textContent = "That passcode didn't work. Check it and try again."; });
-      });
-    }
-    var saved = null;
-    try { saved = localStorage.getItem(KEY); } catch (e) {}
-    if (saved) decrypt(saved).then(show).catch(function () { form(""); });
-    else form("");
-  }
-
   if (page === "today") renderHome();
   if (page === "days") renderDays();
   if (page === "stays") renderStays();
   if (page === "prep") renderPrep();
-  initPrivate();
+
+  // Clear the passcode an earlier version saved on this device.
+  try { localStorage.removeItem("jk27-passcode"); } catch (e) {}
 
   // ---------- offline ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") {

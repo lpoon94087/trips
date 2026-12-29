@@ -1,7 +1,7 @@
 // Offline cache: pages and assets are served from cache and refreshed in the background.
-const CACHE = "japan-korea-2027-v2";
+const CACHE = "japan-korea-2027-v3";
 const CORE = [
-  "./", "index.html", "days.html", "map.html", "stays.html", "info.html", "places.html", "prep.html", "assets/places.js", "assets/private.js",
+  "./", "index.html", "days.html", "map.html", "stays.html", "info.html", "places.html", "prep.html", "assets/places.js",
   "assets/style.css", "assets/data.js", "assets/app.js",
   "img/hero.svg", "img/icon-192.png", "img/apple-touch-icon.png", "manifest.webmanifest"
 ];
