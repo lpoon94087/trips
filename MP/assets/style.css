@@ -415,3 +415,13 @@ body.page-map { padding-bottom: 0; }
 [hidden] { display: none !important; }
 .plan .t { font-size: 15px; letter-spacing: -.01em; }
 :lang(ko) { word-break: keep-all !important; overflow-wrap: anywhere; }
+
+/* Confirmation numbers */
+.unlock { margin: 0 0 16px; }
+.unlock label { font-size: 16px; font-weight: 700; }
+.unlock-row { display: flex; gap: 10px; margin-top: 6px; }
+.unlock-row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1.5px solid var(--muted); border-radius: 10px; background: var(--surface); color: var(--text); font: 400 17px var(--f-body); }
+.unlock-msg { margin: 6px 0 0; color: var(--today); font-size: 15px; }
+.conf { background: var(--paper); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+.conf small { display: block; color: var(--muted); font-size: 13px; }
+.conf strong { font-size: 18px; user-select: all; -webkit-user-select: all; }
