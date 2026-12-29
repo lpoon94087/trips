@@ -401,8 +401,7 @@ body.page-map { padding-bottom: 0; }
 .checklist p { margin: 0; }
 .bk-when { font-size: 15px; font-weight: 700; color: var(--ink); }
 .checklist .n { color: var(--muted); font-size: 15.5px; }
-.bk-note { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
-.bk-note input, .private textarea {
+.private textarea {
   display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
   background: var(--surface); color: var(--text); font: 400 16px var(--f-body);
 }

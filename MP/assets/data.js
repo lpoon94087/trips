@@ -252,19 +252,19 @@ window.STAYS = [
 window.BOOKINGS = [
   { id: "passport", by: "2027-02-28", when: "Jan–Feb", what: "Check passports and the 2027 Korea K-ETA rules" },
   { id: "oneharmony", by: "2027-02-28", when: "Jan–Feb", what: "Join Okura One Harmony and ask for a harbour-facing room", how: "Free membership. 50% off the sauna, bath and pool" },
-  { id: "kusatsu-train", by: "2027-03-14", when: "Mar 14, 9:00 PM EDT", what: "Apr 15 train: Kusatsu-Shima, Ueno → Naganohara-Kusatsuguchi", how: "JR-EAST", note: true },
-  { id: "hakutaka", by: "2027-03-15", when: "Mar 15, 9:00 PM EDT", what: "Apr 16 train: Hakutaka 559, Karuizawa → Kanazawa", how: "JR-EAST. Seats D and E for Alps views", note: true },
-  { id: "shirakawa", by: "2027-03-18", when: "Mar 18", what: "Apr 18 bus: Kanazawa ↔ Shirakawa-go", how: "Japan Bus Online. 8:10 AM out, 1:50 PM back", note: true },
-  { id: "thunderbird", by: "2027-03-18", when: "Mar 18, 9:00 PM EDT", what: "Apr 19 trains: Tsurugi 15 and Thunderbird 16", how: "JR-WEST", note: true },
-  { id: "nozomi", by: "2027-03-19", when: "Mar 19, 9:00 PM EDT", what: "Apr 20 train: Nozomi or Mizuho, Shin-Kobe → Hakata", how: "SmartEX. Seat A is the sea-side window. Check the ticketless IC setup", note: true },
-  { id: "kanazawa-dinners", by: "2027-03-31", when: "2–4 weeks ahead", what: "Kanazawa tables: Itaru Honten, Kourin Sushi, Noboruya, Aenokoto", how: "Hotel concierge, Tabelog or TableCheck", note: true },
-  { id: "kobe-beef", by: "2027-03-31", when: "Late March", what: "Kobe beef: Sazanka, Daichi or Mouriya", how: "Online or concierge", note: true },
-  { id: "motsunabe", by: "2027-03-31", when: "Late March", what: "Fukuoka hot pot: Yamanaka or Hiro", how: "Concierge", note: true },
+  { id: "kusatsu-train", by: "2027-03-14", when: "Mar 14, 9:00 PM EDT", what: "Apr 15 train: Kusatsu-Shima, Ueno → Naganohara-Kusatsuguchi", how: "JR-EAST" },
+  { id: "hakutaka", by: "2027-03-15", when: "Mar 15, 9:00 PM EDT", what: "Apr 16 train: Hakutaka 559, Karuizawa → Kanazawa", how: "JR-EAST. Seats D and E for Alps views" },
+  { id: "shirakawa", by: "2027-03-18", when: "Mar 18", what: "Apr 18 bus: Kanazawa ↔ Shirakawa-go", how: "Japan Bus Online. 8:10 AM out, 1:50 PM back" },
+  { id: "thunderbird", by: "2027-03-18", when: "Mar 18, 9:00 PM EDT", what: "Apr 19 trains: Tsurugi 15 and Thunderbird 16", how: "JR-WEST" },
+  { id: "nozomi", by: "2027-03-19", when: "Mar 19, 9:00 PM EDT", what: "Apr 20 train: Nozomi or Mizuho, Shin-Kobe → Hakata", how: "SmartEX. Seat A is the sea-side window. Check the ticketless IC setup" },
+  { id: "kanazawa-dinners", by: "2027-03-31", when: "2–4 weeks ahead", what: "Kanazawa tables: Itaru Honten, Kourin Sushi, Noboruya, Aenokoto", how: "Hotel concierge, Tabelog or TableCheck" },
+  { id: "kobe-beef", by: "2027-03-31", when: "Late March", what: "Kobe beef: Sazanka, Daichi or Mouriya", how: "Online or concierge" },
+  { id: "motsunabe", by: "2027-03-31", when: "Late March", what: "Fukuoka hot pot: Yamanaka or Hiro", how: "Concierge" },
   { id: "spare-hotels", by: "2027-04-07", when: "Before the cutoffs", what: "Cancel the spare and overlapping hotel bookings", how: "Check each booking's free cancellation date" },
   { id: "vjw", by: "2027-04-11", when: "Apr 5–11", what: "Complete Visit Japan Web and save the QR codes" },
   { id: "phone-setup", by: "2027-04-11", when: "Apr 5–11", what: "Set up eSIMs, Suica or ICOCA, Naver Map and Papago" },
   { id: "shuttle", by: "2027-04-13", when: "By Apr 13", what: "Reserve the Tokinoniwa shuttle to Karuizawa", how: "Only if taking the later train on Apr 16" },
-  { id: "pool", by: "2027-04-17", when: "Apr 17, 9:00 AM Japan time", what: "Swimming Pool underground slot, 21st Century Museum", how: "Online, same day", note: true },
+  { id: "pool", by: "2027-04-17", when: "Apr 17, 9:00 AM Japan time", what: "Swimming Pool underground slot, 21st Century Museum", how: "Online, same day" },
   { id: "earrival", by: "2027-04-23", when: "Apr 20–23", what: "Complete the Korea e-Arrival Card", how: "Within 72 hours before arrival" }
 ];
 

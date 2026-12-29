@@ -133,8 +133,7 @@
       var late = today <= T.end && b.by < today && !getTick(b.id);
       return '<li class="todo bk' + (getTick(b.id) ? " done" : "") + (late ? " late" : "") + '">' + tickBtn(b.id, b.what) +
         '<div><p class="bk-when">' + esc(b.when) + (late ? '<span class="overdue"> (date has passed)</span>' : "") + '</p><p class="w">' + esc(b.what) + "</p>" +
-        (b.how ? '<p class="n">' + esc(b.how) + "</p>" : "") +
-        (b.note ? '<label class="bk-note"><span>Confirmation or time</span><input type="text" autocomplete="off" data-note="' + b.id + '" value="' + esc(getNote(b.id)) + '"></label>' : "") + "</div></li>";
+        (b.how ? '<p class="n">' + esc(b.how) + "</p>" : "") + "</div></li>";
     }).join("");
     pk.innerHTML = window.PACKING.map(function (g) {
       return '<h3 class="sub">' + esc(g.title) + '</h3><ul class="plan pack">' + g.items.map(function (p) {
@@ -143,7 +142,7 @@
       }).join("") + "</ul>";
     }).join("");
     document.querySelectorAll("[data-note]").forEach(function (i) {
-      if (i.tagName === "TEXTAREA") i.value = getNote(i.dataset.note);
+      i.value = getNote(i.dataset.note);
       i.addEventListener("input", function () { setNote(i.dataset.note, i.value); });
     });
     document.addEventListener("click", function (e) {
