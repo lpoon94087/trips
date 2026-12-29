@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bookings and packing | Japan &amp; Korea 2027</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1f4e5f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon-192.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Japan Korea">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="prep">
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Bookings and packing</h1>
+      <p>Ticks and notes are saved only in this browser. They are not uploaded or shared with other phones.</p>
+    </header>
+    <div class="sec-head"><h2>Bookings</h2><span class="progress" id="bk-count"></span></div>
+    <ul class="checklist" id="bookings"></ul>
+    <div class="sec-head"><h2>Private notes</h2></div>
+    <div class="private">
+      <label for="private-notes" class="legend">Hotel confirmation numbers, insurance policy and emergency line. Keep another copy: clearing browser data erases this.</label>
+      <textarea id="private-notes" data-note="private" autocomplete="off"></textarea>
+    </div>
+    <div class="sec-head"><h2>Packing</h2><span class="progress" id="pk-count"></span></div>
+    <p class="legend" style="margin:0">Pack for 5–6 days and do laundry. Expect 16–22°C in the cities and 5–10°C in the mornings in Kusatsu and Shirakawa-go, with some rain.</p>
+    <div id="packing"></div>
+  </main>
+  <script src="assets/data.js"></script>
+  <script src="assets/places.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
