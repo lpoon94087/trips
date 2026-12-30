@@ -63,6 +63,8 @@
 
         h1 span a, #cover .route a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
         h1 span a:hover, #cover .route a:hover { color: #fff; text-decoration-color: #fff; }
+        #controls .music { color: #fff; font-size: 18px; }
+        #controls .music.off { color: #888; background-image: linear-gradient(to top right, transparent 47%, #e0523a 47%, #e0523a 53%, transparent 53%); }
         .head-dot { width: 14px; height: 14px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid #b8432f; box-shadow: 0 0 0 0 rgba(184,67,47,0.6); animation: pulse 1.6s infinite; }
         @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(184,67,47,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,47,0); } }
         .stop-label { background: #1e3150; color: #fff; border: none; font-weight: bold; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -128,6 +130,7 @@
                         <option value="7000">7s</option>
                     </select>
                     <button type="button" class="sound" title="Video sound">&#128263;</button>
+                    <button type="button" class="music" title="Background music (M)" aria-label="Background music">&#9835;</button>
                     <select id="stopsel" aria-label="Jump to stop"></select>
                 </div>
             </div>
@@ -270,6 +273,29 @@
         });
 
         var cur = -1, shown = null, pending = null, playing = false, timer = null, muted = true;
+        // Background music: plays with the slideshow, and gives way to a video whose sound is on.
+        var music = new Audio(), musicBtn = document.querySelector('#controls .music'), musicOn = true, fade = null, MUSIC_VOL = 0.6;
+        music.preload = 'none'; music.loop = true; music.volume = 0; music.src = 'music-alaska.mp3';
+        try { musicOn = localStorage.getItem('tripMusic') !== 'off'; } catch (e) {}
+        function syncMusic() {
+            musicBtn.classList.toggle('off', !musicOn);
+            musicBtn.setAttribute('aria-pressed', musicOn);
+            var want = musicOn && playing && !(shown && shown.tagName === 'VIDEO' && !shown.muted);
+            if (want && music.paused) { var p = music.play(); if (p && p.catch) p.catch(function() {}); }
+            clearInterval(fade);
+            var n = 0;
+            fade = setInterval(function() {  // about a second; iPhones ignore volume, so there it just starts and stops
+                music.volume = Math.max(0, Math.min(MUSIC_VOL, music.volume + (want ? 0.03 : -0.03)));
+                if (++n >= 20) { clearInterval(fade); if (!want) music.pause(); }
+            }, 50);
+        }
+        function toggleMusic() {
+            musicOn = !musicOn;
+            try { localStorage.setItem('tripMusic', musicOn ? 'on' : 'off'); } catch (e) {}
+            syncMusic();
+        }
+        musicBtn.onclick = toggleMusic;
+        syncMusic();
         function setTimer(ms) { clearTimeout(timer); timer = playing ? setTimeout(next, ms) : null; }
         function preload(i) { if (i < N && !items[i][2]) new Image().src = lh3(items[i]) + '=w2000-h2000'; }
 
@@ -283,7 +309,7 @@
                 el.onerror = function() { if (!/=m18$/.test(el.src)) el.src = base + '=m18'; else ready(); };
                 el.onloadeddata = ready;
                 el.onended = function() { if (playing && el === shown) next(); };
-                el.onvolumechange = function() { if (el === shown) { muted = el.muted; soundBtn.innerHTML = muted ? '&#128263;' : '&#128266;'; } };
+                el.onvolumechange = function() { if (el === shown) { muted = el.muted; soundBtn.innerHTML = muted ? '&#128263;' : '&#128266;'; syncMusic(); } };
                 el.src = base + '=m22';
             } else {
                 el = new Image();
@@ -308,6 +334,7 @@
                 } else {
                     setTimer(+speed.value);
                 }
+                syncMusic();
                 preload(cur + 1); preload(cur + 2);
             }
             var c = photo.querySelector('.credit');
@@ -351,8 +378,9 @@
             if (cur < 0 || step(cur, 1) < 0) go(step(-1, 1), true);
             else setTimer(shown && shown.tagName === 'VIDEO' && !shown.ended ? 90000 : 600);
             if (shown && shown.tagName === 'VIDEO' && shown.paused) shown.play();
+            syncMusic();
         }
-        function pause() { playing = false; clearTimeout(timer); playBtn.innerHTML = '&#9654; Play'; }
+        function pause() { playing = false; clearTimeout(timer); playBtn.innerHTML = '&#9654; Play'; syncMusic(); }
         function toggle() {
             playing ? pause() : play();
             flash.innerHTML = playing ? '&#9654;' : '&#10074;&#10074;';
@@ -387,7 +415,8 @@
 
         document.addEventListener('keydown', function(e) {
             if (/INPUT|SELECT/.test(e.target.tagName) && e.key !== ' ') return;
-            if (e.key === ' ') { e.preventDefault(); toggle(); }
+            if ((e.key === 'm' || e.key === 'M') && !e.metaKey && !e.ctrlKey && !e.altKey) toggleMusic();
+            else if (e.key === ' ') { e.preventDefault(); toggle(); }
             else if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? nextStop() : (step(cur, 1) >= 0 && go(step(cur, 1), true)); }
             else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? prevStop() : go(step(cur, -1), false); }
         });
