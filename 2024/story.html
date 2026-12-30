@@ -63,6 +63,8 @@
         #blocked a { background: #b8432f; color: #fff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 12px 22px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
         #blocked small { display: block; font-weight: normal; font-size: 12px; margin-top: 3px; }
 
+        h1 span a, #cover .route a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
+        h1 span a:hover, #cover .route a:hover { color: #fff; text-decoration-color: #fff; }
         .head-dot { width: 14px; height: 14px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 3px solid #b8432f; animation: pulse 1.6s infinite; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(184,67,47,0.6); } 70% { box-shadow: 0 0 0 12px rgba(184,67,47,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,47,0); } }
         .stop-label { background: #1e3150; color: #fff; border: none; font-weight: bold; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -82,13 +84,15 @@
             #cap .places { font-size: 12px; margin-top: 5px; max-height: 5.8em; overflow-y: auto; }
             #cover .card { padding: 14px 18px; }
             #cover h2 { font-size: 20px; }
-            #cover p { margin-bottom: 10px; }
+            #cover { padding: 6px; }
+            #cover p { margin-bottom: 4px; line-height: 1.35; }
+            #cover .route { margin-bottom: 8px; }
         }
     </style>
 </head>
 <body>
     <div id="header">
-        <h1>Japan 2024<span>Nov 27 &ndash; Dec 9 &middot; Kyoto &rarr; Sakai &rarr; Naoshima &rarr; Takamatsu &rarr; Himeji</span></h1>
+        <h1>Japan 2024<span>Nov 27 &ndash; Dec 9 &middot; <a href="#1" data-video="1" title="Jump to Kyoto">Kyoto</a> &rarr; <a href="#11" data-video="11" title="Jump to Sakai">Sakai</a> &rarr; <a href="#12" data-video="12" title="Jump to Naoshima">Naoshima</a> &rarr; <a href="#13" data-video="13" title="Jump to Takamatsu">Takamatsu</a> &rarr; <a href="#14" data-video="14" title="Jump to Himeji">Himeji</a></span></h1>
         <div class="links"><a href="japan.html">&#128506; Map view</a></div>
     </div>
     <div id="main">
@@ -101,6 +105,7 @@
                     <div class="card">
                         <h2>Japan 2024</h2>
                         <p>Nov 27 &ndash; Dec 9 &middot; 13 days, 14 videos</p>
+                        <p class="route"><a href="#1" data-video="1" title="Jump to Kyoto">Kyoto</a> &rarr; <a href="#11" data-video="11" title="Jump to Sakai">Sakai</a> &rarr; <a href="#12" data-video="12" title="Jump to Naoshima">Naoshima</a> &rarr; <a href="#13" data-video="13" title="Jump to Takamatsu">Takamatsu</a> &rarr; <a href="#14" data-video="14" title="Jump to Himeji">Himeji</a></p>
                         <button type="button" class="start">&#9654; Play the trip</button><br>
                         <button type="button" class="ghost">or step through it yourself</button>
                     </div>
@@ -302,6 +307,13 @@
         }
 
         blocked.firstChild.onclick = function() { clearTimeout(skip); };
+        document.querySelectorAll('[data-video]').forEach(function(a) {
+            a.onclick = function(e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                go(a.dataset.video - 1, true);
+            };
+        });
         $('.prev').onclick = function() { go(cur - 1, true); };
         $('.next').onclick = function() { go(cur + 1, true); };
         $('#cover .start').onclick = function() { go(0, true); };

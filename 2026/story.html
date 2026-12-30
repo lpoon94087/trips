@@ -61,6 +61,8 @@
         #cover button { background: #b8432f; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 11px 22px; cursor: pointer; }
         #cover button.ghost { background: none; color: #ccc; font-weight: normal; font-size: 14px; padding: 8px 12px; }
 
+        h1 span a, #cover .route a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
+        h1 span a:hover, #cover .route a:hover { color: #fff; text-decoration-color: #fff; }
         .head-dot { width: 14px; height: 14px; margin: -9px 0 0 -9px; border-radius: 50%; background: #fff; border: 3px solid #b8432f; box-shadow: 0 0 0 0 rgba(184,67,47,0.6); animation: pulse 1.6s infinite; }
         @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(184,67,47,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,47,0); } }
         .stop-label { background: #1e3150; color: #fff; border: none; font-weight: bold; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
@@ -85,7 +87,7 @@
 </head>
 <body>
     <div id="header">
-        <h1>Japan 2026<span>Oct 10&ndash;24 &middot; Osaka &rarr; Kiso Valley &rarr; Matsumoto &rarr; Karuizawa &rarr; Kusatsu &rarr; Tokyo</span></h1>
+        <h1>Japan 2026<span>Oct 10&ndash;24 &middot; <a href="#3" data-stop="umeda" title="Jump to Osaka">Osaka</a> &rarr; <a href="#39" data-stop="magome" title="Jump to Kiso Valley">Kiso Valley</a> &rarr; <a href="#329" data-stop="nakamachi" title="Jump to Matsumoto">Matsumoto</a> &rarr; <a href="#393" data-stop="compass" title="Jump to Karuizawa">Karuizawa</a> &rarr; <a href="#485" data-stop="kusatsu" title="Jump to Kusatsu">Kusatsu</a> &rarr; <a href="#585" data-stop="ueno" title="Jump to Tokyo">Tokyo</a></span></h1>
         <div class="links">
             <a href="japan.html">&#128506; Map view</a>
             <a class="album" href="https://photos.google.com/share/AF1QipOaDjeKgV6GIvuehERcqbl3_CaNCRHuzekYnPRcbp9B1rQj5_uIyFvcYmvvXR_nlA?key=eWFHVWRjVnBad1M2VWRYcDJnbUY2ZVVmTE9IcjlB" target="_blank">&#128247; Full album</a>
@@ -99,7 +101,7 @@
                 <div id="cover">
                     <div class="card">
                         <h2>Japan 2026</h2>
-                        <p class="route">Oct 10&ndash;24 &middot; Osaka &rarr; Kiso Valley &rarr; Matsumoto &rarr; Karuizawa &rarr; Kusatsu &rarr; Tokyo</p>
+                        <p class="route">Oct 10&ndash;24 &middot; <a href="#3" data-stop="umeda" title="Jump to Osaka">Osaka</a> &rarr; <a href="#39" data-stop="magome" title="Jump to Kiso Valley">Kiso Valley</a> &rarr; <a href="#329" data-stop="nakamachi" title="Jump to Matsumoto">Matsumoto</a> &rarr; <a href="#393" data-stop="compass" title="Jump to Karuizawa">Karuizawa</a> &rarr; <a href="#485" data-stop="kusatsu" title="Jump to Kusatsu">Kusatsu</a> &rarr; <a href="#585" data-stop="ueno" title="Jump to Tokyo">Tokyo</a></p>
                         <div class="stats"></div>
                         <button type="button" class="start">&#9654; Play the highlights</button><br>
                         <button type="button" class="ghost all">play every photo</button>
@@ -360,6 +362,13 @@
         function nextStop() { for (var j = cur + 1; j < N; j++) if (runStart[j] === j) return go(firstIn(j), true); }
         function prevStop() { var r = runStart[cur], f = firstIn(r); go(cur > f ? f : firstIn(runStart[Math.max(0, r - 1)]), false); }
 
+        document.querySelectorAll('[data-stop]').forEach(function(a) {
+            a.onclick = function(e) {
+                if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                e.preventDefault();
+                go(firstIdx[stops.findIndex(function(s) { return s.key === a.dataset.stop; })], false);
+            };
+        });
         playBtn.onclick = function() { playing ? pause() : play(); };
         document.querySelector('#controls .prev').onclick = function() { go(step(cur, -1), false); };
         document.querySelector('#controls .next').onclick = function() { var j = step(cur, 1); if (j >= 0) go(j, true); };
