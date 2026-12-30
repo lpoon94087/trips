@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Japan 2023: Kagoshima and Tokyo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #faf8f5; }
+        #header { background: #1a252c; color: #fff; padding: 15px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); position: relative; z-index: 1000; }
+        h1 { margin: 0; font-size: 20px; letter-spacing: 1px; }
+        p.subtitle { margin: 5px 0 0 0; font-size: 13px; color: #a9b9c6; }
+        #header .slideshow { float: right; color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; border: 1px solid #5d7394; padding: 6px 10px; border-radius: 6px; margin-left: 12px; }
+        #header .slideshow:hover { background: #2b4268; }
+        #map { width: 100vw; height: calc(100vh - 65px); z-index: 1; }
+        
+        .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.15); overflow: hidden; padding: 0; }
+        .leaflet-popup-content { margin: 0; line-height: 1.4; width: 300px !important; }
+        
+        .popup-header { padding: 12px 15px; color: white; display: flex; justify-content: space-between; align-items: baseline; }
+        .popup-header.transit { background-color: #34495e; }
+        .popup-header.city { background-color: #8e44ad; }
+        .popup-header.nature { background-color: #27ae60; }
+        .popup-header.onsen { background-color: #e74c3c; }
+        
+        .popup-title { font-weight: bold; font-size: 16px; margin-right: 10px; }
+        .popup-day { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; white-space: nowrap; }
+        
+        .popup-body { padding: 15px; background-color: #fff; }
+        .popup-desc { font-size: 13px; color: #444; margin: 0 0 10px 0; font-style: italic; }
+        
+        .popup-details { margin: 0 0 15px 0; padding-left: 18px; font-size: 12px; color: #333; }
+        .popup-details li { margin-bottom: 4px; }
+        
+        .popup-link { display: block; text-align: center; background: #f1f2f6; color: #2f3640; text-decoration: none; padding: 8px; border-radius: 6px; font-size: 12px; font-weight: bold; transition: background 0.2s; }
+        .popup-link:hover { background: #dfe4ea; }
+
+        .popup-videos-title { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: #c0392b; margin: 0 0 8px 0; }
+        .popup-videos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px 0; }
+        .vlink { position: relative; display: block; width: 130px; border-radius: 6px; overflow: hidden; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+        .vlink img { width: 130px; height: 73px; object-fit: cover; display: block; }
+        .vplay { position: absolute; top: 36%; left: 50%; transform: translate(-50%,-50%); color: #fff; font-size: 22px; text-shadow: 0 1px 5px rgba(0,0,0,0.9); }
+        .vlabel { display: block; font-size: 10px; color: #333; text-align: center; padding: 3px 0; background: #f1f2f6; font-weight: bold; }
+
+        /* Hover thumbnail tooltip */
+        .video-tooltip-wrap { padding: 0 !important; border: none !important; background: transparent !important; box-shadow: none !important; }
+        .video-tooltip-wrap:before { display: none !important; }
+        .video-tooltip { display: flex; gap: 4px; background: #1a252c; padding: 5px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
+        .video-tooltip .vthumb { width: 150px; text-align: center; }
+        .video-tooltip .vthumb img { width: 150px; height: 84px; object-fit: cover; border-radius: 4px; display: block; }
+        .video-tooltip .vthumb span { display: block; font-size: 10px; color: #fff; padding-top: 3px; font-weight: bold; }
+        
+        .legend { background: white; padding: 10px 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 12px; line-height: 1.5; color: #333; position: absolute; bottom: 20px; right: 20px; z-index: 1000; }
+        .legend i { width: 12px; height: 12px; display: inline-block; border-radius: 50%; margin-right: 8px; border: 2px solid white; box-shadow: 0 0 3px rgba(0,0,0,0.4); vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <a class="slideshow" href="story.html">&#9654; Slideshow</a>
+        <h1>Japan 2023 Route Map</h1>
+        <p class="subtitle">Kagoshima &rarr; Kirishima &rarr; Izumi &rarr; Ibusuki &rarr; Sakurajima &rarr; Tokyo &middot; Nov 26 &ndash; Dec 13</p>
+    </div>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        var map = L.map('map').setView([34.8, 135.0], 8);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Trip Day 1 = 2023-11-26. Each video is on the stop(s) it covers.
+        var locations = [
+            {"name": "Kagoshima Airport", "lat": 31.8032, "lng": 130.7172, "day": "Day 1 · Nov 26", "type": "transit", "desc": "Arrival in southern Kyushu.", "details": ["Overnight flight to Tokyo Haneda, then on to Kagoshima"], "videos": [{"label": "Nov 26 · Arrived", "id": "NsD4eqA76yQ"}]},
+            {"name": "Aira coast", "lat": 31.7122, "lng": 130.6365, "day": "Day 2 · Nov 27", "type": "nature", "desc": "First day of birding.", "details": ["Ponds, reeds and sea wall on Kagoshima Bay", "Close to Kagoshima Airport"], "videos": [{"label": "Nov 27 · Birding", "id": "Mcfbb4sYjDY"}, {"label": "From above", "id": "8MeJTMs2D4k"}]},
+            {"name": "Kirishima", "lat": 31.8944, "lng": 130.828, "day": "Day 3 · Nov 28", "type": "nature", "desc": "Forest and mountain walks from a hot spring hotel.", "details": ["Pin marks the hot spring area, not the trails"], "videos": [{"label": "Nov 28 · Kirishima", "id": "4-Oer367w3w"}, {"label": "From above", "id": "b6sAEExmYns"}]},
+            {"name": "Hakozaki Hachiman Shrine, Izumi", "lat": 32.0854, "lng": 130.3414, "day": "Day 6 · Dec 1", "type": "city", "desc": "Shrine with crane statues and a giant golden bell.", "details": ["First day in Izumi, visited after lunch"], "videos": [{"label": "Dec 1 · A day in Izumi", "id": "mr2s2KfQZ24"}, {"label": "Dec 1 · Shrine", "id": "4tx2eyd2j8k"}]},
+            {"name": "Izumi crane fields", "lat": 32.1016, "lng": 130.2779, "day": "Day 7 · Dec 2", "type": "nature", "desc": "Wintering ground for thousands of cranes.", "details": ["Watching the cranes take off from the fields", "Crane observation center and preserve"], "videos": [{"label": "Dec 2 · Izumi", "id": "oqb1gfZ7kpQ"}, {"label": "Dec 2 · Crane Galore", "id": "OTyiBksxo2k"}, {"label": "Dec 2 · Birding", "id": "zXXx5YeZHKs"}, {"label": "Dec 2 · Birds", "id": "YCt-3xPF1CY"}, {"label": "From above", "id": "_e7SkM8Uf5c"}]},
+            {"name": "Ibusuki", "lat": 31.253, "lng": 130.6539, "day": "Day 8 · Dec 3", "type": "onsen", "desc": "Hot spring town by the sea.", "details": ["Hot sand bath", "Satsuma Denshokan museum"], "videos": [{"label": "Dec 3 · Ibusuki", "id": "RGapran-Q2Q"}]},
+            {"name": "Cape Nagasakibana", "lat": 31.1558, "lng": 130.5867, "day": "Day 9 · Dec 4", "type": "nature", "desc": "Southern tip of the Satsuma Peninsula.", "details": ["Heart monument with Mt. Kaimon behind it", "Walk along the volcanic coast"], "videos": [{"label": "Dec 4 · Ibusuki", "id": "5x8n-gjElng"}]},
+            {"name": "Kagoshima-Chuo", "lat": 31.5837, "lng": 130.5418, "day": "Day 12-14 · Dec 7-9", "type": "transit", "desc": "Base in Kagoshima city for the last three days.", "details": ["Hotel area next to the main station"], "videos": [{"label": "Dec 7 · Kagoshima", "id": "hJiA4VzuGCQ"}, {"label": "From above", "id": "EsrO6oEFeo4"}]},
+            {"name": "Sakurajima", "lat": 31.5941, "lng": 130.5982, "day": "Day 13 · Dec 8", "type": "nature", "desc": "Active volcano across the bay.", "details": ["Ferry from Kagoshima, then a tour of the island"], "videos": [{"label": "Dec 8 · Sakurajima", "id": "k_m7XvclwdU"}, {"label": "Dec 8 · Long version", "id": "M0TdTx87FDw"}, {"label": "Dec 8 · Ferry timelapse", "id": "zc5DghcbDAk"}, {"label": "From above", "id": "tzej5eQoBac"}]},
+            {"name": "Kagoshima Airport (to Tokyo)", "lat": 31.8032, "lng": 130.7172, "day": "Day 14 · Dec 9", "type": "transit", "desc": "Flight to Tokyo Haneda.", "details": ["From the booking"], "videos": []},
+            {"name": "Imperial Palace", "lat": 35.6796, "lng": 139.7576, "day": "Day 15 · Dec 10", "type": "city", "desc": "A walk around the palace moat.", "details": ["Stone walls, bridges and koi"], "videos": [{"label": "Dec 10 · Imperial Palace", "id": "RlMHqio6OVE"}]},
+            {"name": "ADA Lab, Ginza", "lat": 35.6726, "lng": 139.7628, "day": "Day 15 · Dec 10", "type": "city", "desc": "Planted aquariums and terrariums.", "details": ["Inside Tokyu Plaza Ginza at the time"], "videos": [{"label": "Dec 10 · ADA Lab", "id": "zst94yk8Ix8"}]},
+            {"name": "Shibuya Blue Cave", "lat": 35.665, "lng": 139.6985, "day": "Day 15 · Dec 10", "type": "city", "desc": "Winter illumination in blue.", "details": ["Evening stroll under the lights"], "videos": [{"label": "Dec 10 · Blue Cave", "id": "ep2EtvBJBEA"}]},
+            {"name": "Inokashira Park", "lat": 35.6989, "lng": 139.5787, "day": "Day 16 · Dec 11", "type": "nature", "desc": "Autumn leaves around the pond.", "details": ["井の頭恩賜公園"], "videos": [{"label": "Dec 11 · Inokashira", "id": "z1ciAT_f4LM"}]},
+            {"name": "Jochi-ji, Kamakura", "lat": 35.3334, "lng": 139.5462, "day": "Day 16 · Dec 11", "type": "city", "desc": "Zen temple with a bell-tower gate.", "details": ["Placed from the video"], "videos": [{"label": "Dec 11 · Kamakura", "id": "_gaQZ0hWMSI"}]},
+            {"name": "Zeniarai Benten, Kamakura", "lat": 35.3258, "lng": 139.5423, "day": "Day 16 · Dec 11", "type": "city", "desc": "Shrine where visitors wash money in spring water.", "details": ["Placed from the video"], "videos": [{"label": "Dec 11 · Kamakura", "id": "_gaQZ0hWMSI"}]},
+            {"name": "Top of Yebisu", "lat": 35.6423, "lng": 139.7136, "day": "Day 17 · Dec 12", "type": "city", "desc": "City views from the restaurant floors of the tower.", "details": ["38th and 39th floors"], "videos": [{"label": "Dec 12 · Top of Yebisu", "id": "a5-iwfphm5o"}]},
+            {"name": "Tonkatsu Nanaido", "lat": 35.6718, "lng": 139.7138, "day": "Day 18 · Dec 13", "type": "city", "desc": "Last lunch in Tokyo.", "details": ["An hour's wait before opening, to be second in line"], "videos": [{"label": "Dec 13 · Tonkatsu", "id": "cIsfjeI9JRE"}]},
+            {"name": "Narita Airport (Home)", "lat": 35.7759, "lng": 140.3933, "day": "Day 18 · Dec 13", "type": "transit", "desc": "Afternoon flight to San Francisco.", "details": ["End of the trip"], "videos": []}
+        ];
+
+        var typeColors = {
+            'transit': '#34495e',
+            'city': '#8e44ad',
+            'nature': '#27ae60',
+            'onsen': '#e74c3c'
+        };
+
+        var routeCoords = [];
+
+        locations.forEach(function(loc) {
+            var color = typeColors[loc.type];
+            
+            var customIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: "<div style='background-color:" + color + "; width:14px; height:14px; border-radius:50%; border:2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.6); margin-top: -7px; margin-left: -7px;'></div>",
+                iconSize: [14, 14],
+                iconAnchor: [0, 0]
+            });
+
+            var marker = L.marker([loc.lat, loc.lng], {icon: customIcon}).addTo(map);
+            
+            var detailsHtml = loc.details.map(function(d) { return "<li>" + d + "</li>"; }).join('');
+
+            var videos = loc.videos || [];
+            var videosHtml = '';
+            if (videos.length) {
+                videosHtml = "<p class='popup-videos-title'>\ud83c\udfac Videos</p><div class='popup-videos'>";
+                videos.forEach(function(v) {
+                    videosHtml +=
+                        "<a class='vlink' href='https://www.youtube.com/watch?v=" + v.id + "' target='_blank'>" +
+                            "<img loading='lazy' src='https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg' />" +
+                            "<span class='vplay'>\u25b6</span>" +
+                            "<span class='vlabel'>" + v.label + "</span>" +
+                        "</a>";
+                });
+                videosHtml += "</div>";
+            }
+
+            var popupContent =
+                "<div class='popup-header " + loc.type + "'>" +
+                    "<span class='popup-title'>" + loc.name + "</span>" +
+                    "<span class='popup-day'>" + loc.day + "</span>" +
+                "</div>" +
+                "<div class='popup-body'>" +
+                    "<p class='popup-desc'>" + loc.desc + "</p>" +
+                    "<ul class='popup-details'>" + detailsHtml + "</ul>" +
+                    videosHtml +
+                    "<a class='popup-link' href='https://www.google.com/maps/search/?api=1&query=" + loc.lat + "," + loc.lng + "' target='_blank'>\ud83d\udccd Open in Google Maps</a>" +
+                "</div>";
+
+            marker.bindPopup(popupContent);
+
+            if (videos.length) {
+                var thumbsHtml = videos.map(function(v) {
+                    return "<div class='vthumb'>" +
+                        "<img loading='lazy' src='https://i.ytimg.com/vi/" + v.id + "/mqdefault.jpg' />" +
+                        "<span>" + v.label + "</span>" +
+                    "</div>";
+                }).join('');
+                marker.bindTooltip("<div class='video-tooltip'>" + thumbsHtml + "</div>", {
+                    direction: 'top',
+                    offset: [0, -8],
+                    opacity: 1,
+                    className: 'video-tooltip-wrap'
+                });
+            }
+
+            routeCoords.push([loc.lat, loc.lng]);
+        });
+
+        var route = L.polyline(routeCoords, {
+            color: '#2980b9', 
+            weight: 3, 
+            opacity: 0.8,
+            dashArray: '8, 8',
+            lineJoin: 'round'
+        }).addTo(map);
+
+        map.fitBounds(route.getBounds(), {padding: [30, 30]});
+
+        var legend = L.control({position: 'bottomright'});
+        legend.onAdd = function (map) {
+            var div = L.DomUtil.create('div', 'legend');
+            div.innerHTML += '<strong>Location Types</strong><br>';
+            div.innerHTML += '<i style="background: #34495e"></i> Transit / Hub<br>';
+            div.innerHTML += '<i style="background: #8e44ad"></i> City / Food / Culture<br>';
+            div.innerHTML += '<i style="background: #27ae60"></i> Nature / Birding / Scenic<br>';
+            div.innerHTML += '<i style="background: #e74c3c"></i> Hot Spring';
+            return div;
+        };
+        legend.addTo(map);
+
+    </script>
+</body>
+</html>

@@ -19,6 +19,11 @@
 - [Japan 2024 Map](https://lpoon94087.github.io/trips/2024/japan.html) — Kyoto → Arashiyama → Sakai → Okayama → Naoshima → Himeji, with video links (Nov 27 – Dec 9)
 - [Japan 2024 Slideshow](https://lpoon94087.github.io/trips/2024/story.html) — The map and the daily videos side by side, with the route drawing itself from one video to the next
 
+## 2023
+
+- [Japan 2023 Map](https://lpoon94087.github.io/trips/2023/japan.html) — Kagoshima → Kirishima → Izumi → Ibusuki → Sakurajima → Tokyo, a birding trip with video links (Nov 26 – Dec 13)
+- [Japan 2023 Slideshow](https://lpoon94087.github.io/trips/2023/story.html) — The map and the daily videos side by side, with the route drawing itself from one video to the next
+
 ## 2017
 
 - [Japan 2017 Photo Map](https://lpoon94087.github.io/trips/2017/japan.html) — Tokyo → Kanazawa → Shirakawa-go → Kyoto → Osaka, with photos and videos at each stop (Oct 1–14)

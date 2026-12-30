@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Kagoshima 2023 Story</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- YouTube's embedded player refuses to play without a Referer. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; font-family: 'Helvetica Neue', Arial, sans-serif; background: #141414; color: #eee; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+        #header { background: #1e3150; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 1000; }
+        h1 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+        h1 span { font-weight: normal; color: #b3c1d6; font-size: 13px; letter-spacing: 0; margin-left: 8px; }
+        .links { display: flex; gap: 8px; }
+        .links a { color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; border: 1px solid #5d7394; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+        .links a:hover { background: #2b4268; }
+
+        #main { flex: 1; display: flex; min-height: 0; }
+        #map { flex: 0 0 40%; z-index: 1; background: #ddd; }
+        #stage { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+        #video { flex: 1; position: relative; min-height: 0; background: #000; }
+        #video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        #cap { padding: 12px 16px 8px; background: #1b1b1b; border-top: 1px solid #2a2a2a; }
+        #cap:empty { display: none; }
+        #cap .when { font-size: 13px; color: #b3c1d6; display: flex; gap: 12px; }
+        #cap .yt { margin-left: auto; color: #9fb4d6; text-decoration: none; white-space: nowrap; }
+        #cap p a { color: #9fb4d6; white-space: nowrap; }
+        #cap .yt:hover { text-decoration: underline; }
+        #cap h2 { margin: 3px 0 0; font-size: 22px; color: #fff; }
+        #cap p { margin: 4px 0 0; font-size: 14px; color: #ccc; }
+
+        #controls { padding: 4px 12px 10px; background: #1b1b1b; }
+        #controls .row { display: flex; align-items: center; gap: 8px; }
+        #controls button { background: #2a2a2a; color: #eee; border: 1px solid #3a3a3a; border-radius: 6px; font-size: 14px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+        #controls button:hover:enabled { background: #353535; }
+        #controls button:disabled { opacity: 0.4; cursor: default; }
+        #controls label { font-size: 13px; color: #ccc; cursor: pointer; }
+        #controls input { accent-color: #b8432f; vertical-align: -2px; }
+        #count { margin-left: auto; font-size: 12px; color: #aaa; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        #strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; position: relative; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+        #strip button { flex: none; width: 96px; height: auto; padding: 0; overflow: hidden; border: 2px solid transparent; font-size: 11px; opacity: 0.65; }
+        #strip button:hover { opacity: 1; }
+        #strip button.on { border-color: #b8432f; opacity: 1; }
+        #strip img { display: block; width: 100%; height: 52px; object-fit: cover; }
+        #strip span { display: block; padding: 3px 0; }
+
+        #cover { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #000 center/cover; padding: 16px; }
+        #cover .card { background: rgba(20,24,32,0.88); border-radius: 14px; padding: 24px 26px; max-width: 420px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        #cover h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: 1px; }
+        #cover p { color: #b3c1d6; font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+        #cover button { background: #b8432f; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 11px 22px; cursor: pointer; }
+        #cover button.ghost { background: none; color: #ccc; font-weight: normal; font-size: 14px; padding: 10px 12px 0; }
+
+        #blocked { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; background: #000 center/cover; }
+        #blocked a { background: #b8432f; color: #fff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 12px 22px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+        #blocked small { display: block; font-weight: normal; font-size: 12px; margin-top: 3px; }
+
+        .head-dot { width: 14px; height: 14px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 3px solid #b8432f; animation: pulse 1.6s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(184,67,47,0.6); } 70% { box-shadow: 0 0 0 12px rgba(184,67,47,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,47,0); } }
+        .stop-label { background: #1e3150; color: #fff; border: none; font-weight: bold; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+        .leaflet-tooltip-right.stop-label:before { border-right-color: #1e3150; }
+        .leaflet-tooltip-left.stop-label:before { border-left-color: #1e3150; }
+
+        /* Phones and narrow windows: video on top, map below. */
+        @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+            #main { flex-direction: column; }
+            #stage { order: 0; flex: none; }
+            #map { order: 1; flex: 1; min-height: 0; }
+            #video { flex: none; aspect-ratio: 16 / 9; }
+            h1 span { display: none; }
+            #cap { padding: 8px 12px 6px; }
+            #cap h2 { font-size: 18px; }
+            #cap p { font-size: 13px; }
+            #cover .card { padding: 14px 18px; }
+            #cover h2 { font-size: 20px; }
+            #cover p { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>Kagoshima 2023<span>Nov 26 &ndash; Dec 13 &middot; Kirishima &rarr; Izumi &rarr; Ibusuki &rarr; Sakurajima &rarr; Tokyo</span></h1>
+        <div class="links"><a href="japan.html">&#128506; Map view</a></div>
+    </div>
+    <div id="main">
+        <div id="map"></div>
+        <div id="stage">
+            <div id="video">
+                <div id="player"></div>
+                <div id="blocked"><a target="_blank" rel="noopener">&#9654; Watch on YouTube<small>This video can't be played inside another page</small></a></div>
+                <div id="cover">
+                    <div class="card">
+                        <h2>Kagoshima 2023</h2>
+                        <p>Nov 26 &ndash; Dec 13 &middot; 18 days, 22 videos</p>
+                        <button type="button" class="start">&#9654; Play the trip</button><br>
+                        <button type="button" class="ghost">or step through it yourself</button>
+                    </div>
+                </div>
+            </div>
+            <div id="cap" aria-live="polite"></div>
+            <div id="controls">
+                <div id="strip"></div>
+                <div class="row">
+                    <button type="button" class="prev" title="Previous video (&larr;)">&#9664; Previous</button>
+                    <button type="button" class="next" title="Next video (&rarr;)">Next &#9654;</button>
+                    <label><input type="checkbox" id="auto" checked> Play all in a row</label>
+                    <span id="count"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        // Same stops and order as japan.html.
+        var stops = [
+            {"name": "Kagoshima Airport", "lat": 31.8032, "lng": 130.7172, "day": "Day 1 · Nov 26", "type": "transit"},
+            {"name": "Aira coast", "lat": 31.7122, "lng": 130.6365, "day": "Day 2 · Nov 27", "type": "nature"},
+            {"name": "Kirishima", "lat": 31.8944, "lng": 130.828, "day": "Day 3 · Nov 28", "type": "nature"},
+            {"name": "Hakozaki Hachiman Shrine, Izumi", "lat": 32.0854, "lng": 130.3414, "day": "Day 6 · Dec 1", "type": "city"},
+            {"name": "Izumi crane fields", "lat": 32.1016, "lng": 130.2779, "day": "Day 7 · Dec 2", "type": "nature"},
+            {"name": "Ibusuki", "lat": 31.253, "lng": 130.6539, "day": "Day 8 · Dec 3", "type": "onsen"},
+            {"name": "Cape Nagasakibana", "lat": 31.1558, "lng": 130.5867, "day": "Day 9 · Dec 4", "type": "nature"},
+            {"name": "Kagoshima-Chuo", "lat": 31.5837, "lng": 130.5418, "day": "Day 12-14 · Dec 7-9", "type": "transit"},
+            {"name": "Sakurajima", "lat": 31.5941, "lng": 130.5982, "day": "Day 13 · Dec 8", "type": "nature"},
+            {"name": "Kagoshima Airport (to Tokyo)", "lat": 31.8032, "lng": 130.7172, "day": "Day 14 · Dec 9", "type": "transit"},
+            {"name": "Imperial Palace", "lat": 35.6796, "lng": 139.7576, "day": "Day 15 · Dec 10", "type": "city"},
+            {"name": "ADA Lab, Ginza", "lat": 35.6726, "lng": 139.7628, "day": "Day 15 · Dec 10", "type": "city"},
+            {"name": "Shibuya Blue Cave", "lat": 35.665, "lng": 139.6985, "day": "Day 15 · Dec 10", "type": "city"},
+            {"name": "Inokashira Park", "lat": 35.6989, "lng": 139.5787, "day": "Day 16 · Dec 11", "type": "nature"},
+            {"name": "Jochi-ji, Kamakura", "lat": 35.3334, "lng": 139.5462, "day": "Day 16 · Dec 11", "type": "city"},
+            {"name": "Zeniarai Benten, Kamakura", "lat": 35.3258, "lng": 139.5423, "day": "Day 16 · Dec 11", "type": "city"},
+            {"name": "Top of Yebisu", "lat": 35.6423, "lng": 139.7136, "day": "Day 17 · Dec 12", "type": "city"},
+            {"name": "Tonkatsu Nanaido", "lat": 35.6718, "lng": 139.7138, "day": "Day 18 · Dec 13", "type": "city"},
+            {"name": "Narita Airport (Home)", "lat": 35.7759, "lng": 140.3933, "day": "Day 18 · Dec 13", "type": "transit"}
+        ];
+        // One slide per video; stops = indexes into the list above. The route is drawn up to the last of them.
+        // The intro slide only frames its stops; the route has not started yet.
+        var slides = [
+            {"id": "huFR53DOFco", "date": "2023-11-26", "title": "All the Kagoshima stops", "desc": "A Google Earth flight over Aira, Kirishima, Izumi, Ibusuki and Kagoshima.", "stops": [1, 2, 4, 5, 8], "intro": 1},
+            {"id": "NsD4eqA76yQ", "date": "2023-11-26", "title": "Arrived in Kagoshima", "desc": "The first look around after landing.", "stops": [0]},
+            {"id": "Mcfbb4sYjDY", "date": "2023-11-27", "title": "Aira, Kagoshima", "desc": "First day of birding, along the ponds and sea wall on Kagoshima Bay.", "stops": [1]},
+            {"id": "4-Oer367w3w", "date": "2023-11-28", "title": "Kirishima", "desc": "Forest and mountain walks in hot spring country.", "stops": [2]},
+            {"id": "mr2s2KfQZ24", "date": "2023-12-01", "title": "A day in Izumi", "desc": "Lunch, a shrine and the first look around town.", "stops": [3]},
+            {"id": "4tx2eyd2j8k", "date": "2023-12-01", "title": "Hakozaki Hachiman Shrine, Izumi", "desc": "Crane statues and a giant golden bell.", "stops": [3]},
+            {"id": "oqb1gfZ7kpQ", "date": "2023-12-02", "title": "Izumi crane fields", "desc": "Out with the birders, looking for cranes.", "stops": [4]},
+            {"id": "OTyiBksxo2k", "date": "2023-12-02", "title": "Crane galore, Izumi", "desc": "All the cranes begin to take off from the field.", "stops": [4]},
+            {"id": "zXXx5YeZHKs", "date": "2023-12-02", "title": "Birding in Izumi", "desc": "Cranes in flight, and the people photographing them.", "stops": [4]},
+            {"id": "YCt-3xPF1CY", "date": "2023-12-02", "title": "Birds of Kagoshima", "desc": "The birds themselves, up close.", "stops": [4]},
+            {"id": "RGapran-Q2Q", "date": "2023-12-03", "title": "Ibusuki", "desc": "The last onsen hotel of the trip, with good food and a hot sand bath.", "stops": [5]},
+            {"id": "5x8n-gjElng", "date": "2023-12-04", "title": "Cape Nagasakibana, Ibusuki", "desc": "The volcanic coast, and Mt. Kaimon through a heart.", "stops": [6]},
+            {"id": "hJiA4VzuGCQ", "date": "2023-12-07", "title": "Kagoshima city", "desc": "Around the hotel, home for the last three days in Kagoshima.", "stops": [7]},
+            {"id": "k_m7XvclwdU", "date": "2023-12-08", "title": "Sakurajima", "desc": "By ferry to the volcano, then a tour of the island.", "stops": [8], "long": ["M0TdTx87FDw", "12 min"]},
+            {"id": "zc5DghcbDAk", "date": "2023-12-08", "title": "Leaving Sakurajima", "desc": "The ferry back, in timelapse.", "stops": [8]},
+            {"id": "RlMHqio6OVE", "date": "2023-12-10", "title": "Imperial Palace, Tokyo", "desc": "Stone walls, bridges and koi in the moat.", "stops": [10]},
+            {"id": "zst94yk8Ix8", "date": "2023-12-10", "title": "ADA Lab, Ginza", "desc": "Planted aquariums and terrariums.", "stops": [11]},
+            {"id": "ep2EtvBJBEA", "date": "2023-12-10", "title": "Blue Cave, Shibuya", "desc": "Night lights, and lots of people taking selfies and streaming.", "stops": [12]},
+            {"id": "z1ciAT_f4LM", "date": "2023-12-11", "title": "Inokashira Park, Tokyo", "desc": "Autumn leaves around the pond.", "stops": [13]},
+            {"id": "_gaQZ0hWMSI", "date": "2023-12-11", "title": "Kamakura", "desc": "Temples and shrines among the autumn leaves, south of Tokyo.", "stops": [14, 15]},
+            {"id": "a5-iwfphm5o", "date": "2023-12-12", "title": "Top of Yebisu, Tokyo", "desc": "The view from the 38th and 39th floors.", "stops": [16]},
+            {"id": "cIsfjeI9JRE", "date": "2023-12-13", "title": "Tonkatsu Nanaido, Shibuya", "desc": "An hour's wait before opening, to be second in line.", "stops": [17]}
+        ];
+
+        var typeColors = { transit: '#34495e', city: '#8e44ad', nature: '#27ae60', onsen: '#e74c3c' };
+        var N = slides.length, cur = -1;
+        var $ = function(q) { return document.querySelector(q); };
+        var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = { 11: 'November', 12: 'December' };
+        function parts(date) {
+            var d = new Date(date + 'T00:00:00Z'), m = d.getUTCMonth() + 1, n = d.getUTCDate();
+            return { short: MONTHS[m].slice(0, 3) + ' ' + n, long: DAYS[d.getUTCDay()] + ', ' + MONTHS[m] + ' ' + n, day: Math.round((d - Date.UTC(2023, 10, 26)) / 86400000) + 1 };
+        }
+
+        // ---- Map ----
+        var map = L.map('map', { zoomSnap: 0.5 });
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri, Esri Japan, METI, and the GIS User Community', maxZoom: 18
+        }).addTo(map);
+        var track = stops.map(function(s) { return [s.lat, s.lng]; });
+        L.polyline(track, { color: '#5b6b7f', weight: 2, opacity: 0.5, dashArray: '4, 6' }).addTo(map);
+        var drawn = L.polyline([], { color: '#1e3150', weight: 4, opacity: 0.9, lineJoin: 'round' }).addTo(map);
+        function slideOf(si) { return slides.findIndex(function(s) { return !s.intro && s.stops.indexOf(si) >= 0; }); }
+        var markers = stops.map(function(s, si) {
+            var m = L.circleMarker(track[si], { radius: 6, weight: 2, color: '#fff', fillColor: '#b9bfc8', fillOpacity: 1 }).addTo(map);
+            var n = slideOf(si);
+            if (n >= 0) m.on('click', function() { go(n, true); });
+            return m;
+        });
+        function label(si, on) {
+            markers[si].unbindTooltip().bindTooltip(stops[si].name + (slideOf(si) < 0 ? ' (no video)' : ''),
+                { permanent: on, direction: 'auto', offset: [10, 0], className: 'stop-label' });
+        }
+        stops.forEach(function(s, si) { label(si, false); });
+        var head = L.marker(track[0], { icon: L.divIcon({ className: '', html: "<div class='head-dot'></div>", iconSize: [0, 0] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
+        map.fitBounds(track, { padding: [30, 30] });
+
+        // The drawn line glides forward to the current stop; going back is immediate.
+        var headK = 0, anim = null;
+        function drawTo(f) {
+            var fl = Math.floor(f), pts = track.slice(0, fl + 1);
+            if (f > fl) {
+                var a = track[fl], b = track[fl + 1], t = f - fl;
+                pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+            }
+            drawn.setLatLngs(pts);
+            head.setLatLng(pts[pts.length - 1]);
+        }
+        function routeTo(k) {
+            cancelAnimationFrame(anim);
+            var from = headK, t0 = performance.now();
+            headK = k;
+            if (k <= from) { drawTo(k); return; }
+            (function frame(now) {
+                var t = Math.max(0, Math.min(1, (now - t0) / 1800));
+                drawTo(from + (k - from) * t * t * (3 - 2 * t));
+                if (t < 1) anim = requestAnimationFrame(frame);
+            })(t0);
+        }
+
+        // ---- YouTube player ----
+        var player = null, ready = false, want = null, skip = null, blocked = $('#blocked');
+        function load(id, play) {
+            clearTimeout(skip);
+            blocked.style.display = 'none';
+            want = [id, play];
+            if (ready) play ? player.loadVideoById(id) : player.cueVideoById(id);
+        }
+        window.onYouTubeIframeAPIReady = function() {
+            player = new YT.Player('player', {
+                width: '100%', height: '100%', videoId: slides[0].id, playerVars: { rel: 0, playsinline: 1 },
+                events: {
+                    // Some videos can't be embedded: show a link instead, and move on after a while when playing all.
+                    onError: function() {
+                        if (cur < 0) return;
+                        var id = slides[cur].id, at = cur;
+                        blocked.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+                        blocked.firstChild.href = 'https://www.youtube.com/watch?v=' + id;
+                        blocked.style.display = 'flex';
+                        clearTimeout(skip);
+                        if (want[1]) skip = setTimeout(function() { if ($('#auto').checked && cur === at) go(cur + 1, true); }, 8000);
+                    },
+                    onReady: function() { ready = true; if (want) load(want[0], want[1]); },
+                    onStateChange: function(e) { if (e.data === YT.PlayerState.ENDED && $('#auto').checked && cur < N - 1) go(cur + 1, true); }
+                }
+            });
+        };
+
+        // ---- Slides ----
+        slides.forEach(function(s, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.title = s.title;
+            b.innerHTML = "<img alt='' src='https://i.ytimg.com/vi/" + s.id + "/mqdefault.jpg'><span>" + parts(s.date).short + "</span>";
+            if (s.intro) b.lastChild.textContent = 'Overview';
+            b.onclick = function() { go(i, true); };
+            $('#strip').appendChild(b);
+        });
+
+        function go(i, play) {
+            if (i < 0 || i >= N || i === cur) return;
+            var s = slides[i], p = parts(s.date);
+            if (cur >= 0) slides[cur].stops.forEach(function(si) { label(si, false); });
+            cur = i;
+            $('#cover').style.display = 'none';
+            load(s.id, play);
+            $('#cap').innerHTML = "<div class='when'><span>" + (s.intro ? 'Overview' : p.long + " &middot; Day " + p.day) + "</span>" +
+                "<a class='yt' href='https://www.youtube.com/watch?v=" + s.id + "' target='_blank' rel='noopener'>Watch on YouTube &#8599;</a></div>" +
+                "<h2>" + s.title + "</h2><p>" + s.desc +
+                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>";
+            $('#count').textContent = (i + 1) + ' / ' + N;
+            $('.prev').disabled = i === 0;
+            $('.next').disabled = i === N - 1;
+            var strip = $('#strip');
+            [].forEach.call(strip.children, function(b, n) { b.classList.toggle('on', n === i); });
+            strip.scrollTo({ left: strip.children[i].offsetLeft - strip.clientWidth / 2 + 48, behavior: 'smooth' });
+
+            var k = s.intro ? 0 : s.stops[s.stops.length - 1];
+            markers.forEach(function(m, si) {
+                var on = s.stops.indexOf(si) >= 0;
+                m.setStyle({ fillColor: si <= k ? typeColors[stops[si].type] : '#b9bfc8', radius: on ? 9 : 6, weight: on ? 3 : 2 });
+            });
+            map.invalidateSize();
+            s.stops.forEach(function(si) { label(si, true); });
+            map.flyToBounds(s.stops.map(function(si) { return track[si]; }), { padding: [70, 70], maxZoom: 13, duration: 1.8 });
+            routeTo(k);
+            try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+        }
+
+        blocked.firstChild.onclick = function() { clearTimeout(skip); };
+        $('.prev').onclick = function() { go(cur - 1, true); };
+        $('.next').onclick = function() { go(cur + 1, true); };
+        $('#cover .start').onclick = function() { go(0, true); };
+        $('#cover .ghost').onclick = function() { $('#auto').checked = false; go(0, false); };
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+        });
+
+        $('.prev').disabled = true;
+        $('#cover').style.backgroundImage = "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url(https://i.ytimg.com/vi/YCt-3xPF1CY/hq2.jpg)";
+        var h = parseInt(location.hash.slice(1), 10);
+        if (h >= 1 && h <= N) go(h - 1, false);
+    </script>
+    <script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
