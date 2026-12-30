@@ -33,6 +33,10 @@
         #cap h2 { margin: 3px 0 0; font-size: 22px; color: #fff; }
         #cap p { margin: 4px 0 0; font-size: 14px; color: #ccc; }
 
+        #cap .places { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; color: #aaa; line-height: 1.45; }
+        #cap .places a { color: #fff; font-weight: bold; text-decoration: none; }
+        #cap .places a:hover { text-decoration: underline; }
+
         #controls { padding: 4px 12px 10px; background: #1b1b1b; }
         #controls .row { display: flex; align-items: center; gap: 8px; }
         #controls button { background: #2a2a2a; color: #eee; border: 1px solid #3a3a3a; border-radius: 6px; font-size: 14px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
@@ -75,6 +79,7 @@
             #cap { padding: 8px 12px 6px; }
             #cap h2 { font-size: 18px; }
             #cap p { font-size: 13px; }
+            #cap .places { font-size: 12px; margin-top: 5px; max-height: 5.8em; overflow-y: auto; }
             #cover .card { padding: 14px 18px; }
             #cover h2 { font-size: 20px; }
             #cover p { margin-bottom: 10px; }
@@ -143,25 +148,25 @@
         var slides = [
             {"id": "huFR53DOFco", "date": "2023-11-26", "title": "All the Kagoshima stops", "desc": "A Google Earth flight over Aira, Kirishima, Izumi, Ibusuki and Kagoshima.", "stops": [1, 2, 4, 5, 8], "intro": 1},
             {"id": "NsD4eqA76yQ", "date": "2023-11-26", "title": "Arrived in Kagoshima", "desc": "The first look around after landing.", "stops": [0]},
-            {"id": "Mcfbb4sYjDY", "date": "2023-11-27", "title": "Aira, Kagoshima", "desc": "First day of birding, along the ponds and sea wall on Kagoshima Bay.", "stops": [1]},
-            {"id": "4-Oer367w3w", "date": "2023-11-28", "title": "Kirishima", "desc": "Forest and mountain walks in hot spring country.", "stops": [2]},
-            {"id": "mr2s2KfQZ24", "date": "2023-12-01", "title": "A day in Izumi", "desc": "Lunch, a shrine and the first look around town.", "stops": [3]},
-            {"id": "4tx2eyd2j8k", "date": "2023-12-01", "title": "Hakozaki Hachiman Shrine, Izumi", "desc": "Crane statues and a giant golden bell.", "stops": [3]},
-            {"id": "oqb1gfZ7kpQ", "date": "2023-12-02", "title": "Izumi crane fields", "desc": "Out with the birders, looking for cranes.", "stops": [4]},
-            {"id": "OTyiBksxo2k", "date": "2023-12-02", "title": "Crane galore, Izumi", "desc": "All the cranes begin to take off from the field.", "stops": [4]},
-            {"id": "zXXx5YeZHKs", "date": "2023-12-02", "title": "Birding in Izumi", "desc": "Cranes in flight, and the people photographing them.", "stops": [4]},
-            {"id": "YCt-3xPF1CY", "date": "2023-12-02", "title": "Birds of Kagoshima", "desc": "The birds themselves, up close.", "stops": [4]},
-            {"id": "RGapran-Q2Q", "date": "2023-12-03", "title": "Ibusuki", "desc": "The last onsen hotel of the trip, with good food and a hot sand bath.", "stops": [5]},
-            {"id": "5x8n-gjElng", "date": "2023-12-04", "title": "Cape Nagasakibana, Ibusuki", "desc": "The volcanic coast, and Mt. Kaimon through a heart.", "stops": [6]},
-            {"id": "hJiA4VzuGCQ", "date": "2023-12-07", "title": "Kagoshima city", "desc": "Around the hotel, home for the last three days in Kagoshima.", "stops": [7]},
-            {"id": "k_m7XvclwdU", "date": "2023-12-08", "title": "Sakurajima", "desc": "By ferry to the volcano, then a tour of the island.", "stops": [8], "long": ["M0TdTx87FDw", "12 min"]},
-            {"id": "zc5DghcbDAk", "date": "2023-12-08", "title": "Leaving Sakurajima", "desc": "The ferry back, in timelapse.", "stops": [8]},
-            {"id": "RlMHqio6OVE", "date": "2023-12-10", "title": "Imperial Palace, Tokyo", "desc": "Stone walls, bridges and koi in the moat.", "stops": [10]},
-            {"id": "zst94yk8Ix8", "date": "2023-12-10", "title": "ADA Lab, Ginza", "desc": "Planted aquariums and terrariums.", "stops": [11]},
-            {"id": "ep2EtvBJBEA", "date": "2023-12-10", "title": "Blue Cave, Shibuya", "desc": "Night lights, and lots of people taking selfies and streaming.", "stops": [12]},
-            {"id": "z1ciAT_f4LM", "date": "2023-12-11", "title": "Inokashira Park, Tokyo", "desc": "Autumn leaves around the pond.", "stops": [13]},
-            {"id": "_gaQZ0hWMSI", "date": "2023-12-11", "title": "Kamakura", "desc": "Temples and shrines among the autumn leaves, south of Tokyo.", "stops": [14, 15]},
-            {"id": "a5-iwfphm5o", "date": "2023-12-12", "title": "Top of Yebisu, Tokyo", "desc": "The view from the 38th and 39th floors.", "stops": [16]},
+            {"id": "Mcfbb4sYjDY", "date": "2023-11-27", "title": "Aira, Kagoshima", "desc": "First day of birding, along the ponds and sea wall on Kagoshima Bay.", "stops": [1], "places": [["Kagoshima Bay 錦江湾 姶良市", "ponds and mudflats, good for waterbirds"]]},
+            {"id": "4-Oer367w3w", "date": "2023-11-28", "title": "Kirishima", "desc": "Forest and mountain walks in hot spring country.", "stops": [2], "places": [["Kirishima 霧島", "volcanic mountains, cedar forest and hot springs"]]},
+            {"id": "mr2s2KfQZ24", "date": "2023-12-01", "title": "A day in Izumi", "desc": "Lunch, a shrine and the first look around town.", "stops": [3], "places": [["Izumi 出水市", "Japan's best-known crane town"]]},
+            {"id": "4tx2eyd2j8k", "date": "2023-12-01", "title": "Hakozaki Hachiman Shrine, Izumi", "desc": "A stop after lunch on the first day in Izumi.", "stops": [3], "places": [["Hakozaki Hachiman Shrine 箱崎八幡神社 出水市", "giant golden bell and crane statues"]]},
+            {"id": "oqb1gfZ7kpQ", "date": "2023-12-02", "title": "Izumi crane fields", "desc": "Out with the birders, looking for cranes.", "stops": [4], "places": [["Izumi crane fields 出水ツル観察センター", "thousands of cranes spend the winter here"]]},
+            {"id": "OTyiBksxo2k", "date": "2023-12-02", "title": "Crane galore, Izumi", "desc": "All the cranes begin to take off from the field.", "stops": [4], "places": [["Izumi crane fields 出水ツル観察センター", "thousands of cranes spend the winter here"]]},
+            {"id": "zXXx5YeZHKs", "date": "2023-12-02", "title": "Birding in Izumi", "desc": "Cranes in flight, and the people photographing them.", "stops": [4], "places": [["Izumi crane fields 出水ツル観察センター", "thousands of cranes spend the winter here"]]},
+            {"id": "YCt-3xPF1CY", "date": "2023-12-02", "title": "Birds of Kagoshima", "desc": "The birds themselves, up close.", "stops": [4], "places": [["Izumi crane fields 出水ツル観察センター", "hooded and white-naped cranes"]]},
+            {"id": "RGapran-Q2Q", "date": "2023-12-03", "title": "Ibusuki", "desc": "The last onsen hotel of the trip.", "stops": [5], "places": [["Ibusuki sand bath 指宿 砂むし温泉", "buried in naturally hot sand"], ["Satsuma Denshokan 薩摩伝承館", "museum hall set on a pond"]]},
+            {"id": "5x8n-gjElng", "date": "2023-12-04", "title": "Cape Nagasakibana, Ibusuki", "desc": "A walk to the lighthouse at the end of the cape.", "stops": [6], "places": [["Cape Nagasakibana 長崎鼻", "southern tip of the Satsuma Peninsula"], ["Mt. Kaimon 開聞岳", "the \"Fuji of Satsuma\""]]},
+            {"id": "hJiA4VzuGCQ", "date": "2023-12-07", "title": "Kagoshima city", "desc": "Around the hotel, home for the last three days in Kagoshima.", "stops": [7], "places": [["Kagoshima-Chuo Station 鹿児島中央駅", "southern end of the bullet train line"]]},
+            {"id": "k_m7XvclwdU", "date": "2023-12-08", "title": "Sakurajima", "desc": "By ferry to the volcano, then a tour of the island.", "stops": [8], "long": ["M0TdTx87FDw", "12 min"], "places": [["Sakurajima 桜島", "one of Japan's most active volcanoes"], ["Yunohira Observatory 湯之平展望所", "closest lookout to the crater"], ["Nagisa Park foot bath 桜島溶岩なぎさ公園 足湯", "hot spring water beside the sea"]]},
+            {"id": "zc5DghcbDAk", "date": "2023-12-08", "title": "Leaving Sakurajima", "desc": "The ferry back, in timelapse.", "stops": [8], "places": [["Sakurajima Ferry 桜島フェリー", "a short crossing with the volcano behind"]]},
+            {"id": "RlMHqio6OVE", "date": "2023-12-10", "title": "Imperial Palace, Tokyo", "desc": "Stone walls, bridges and koi in the moat.", "stops": [10], "places": [["Imperial Palace 皇居", "the Emperor's home, on the site of Edo Castle"]]},
+            {"id": "zst94yk8Ix8", "date": "2023-12-10", "title": "ADA Lab, Ginza", "desc": "Planted aquariums and terrariums.", "stops": [11], "places": [["ADA Lab", "\"nature aquarium\" shop, then in Tokyu Plaza Ginza"]]},
+            {"id": "ep2EtvBJBEA", "date": "2023-12-10", "title": "Blue Cave, Shibuya", "desc": "Night lights, and lots of people taking selfies and streaming.", "stops": [12], "places": [["Blue Cave 青の洞窟 SHIBUYA", "winter lights from Shibuya to Yoyogi Park"]]},
+            {"id": "z1ciAT_f4LM", "date": "2023-12-11", "title": "Inokashira Park, Tokyo", "desc": "Autumn leaves around the pond.", "stops": [13], "places": [["Inokashira Park 井の頭恩賜公園", "a favorite Tokyo park for maples and cherry trees"], ["Inokashira Benzaiten 井の頭弁財天", "red shrine on the pond"]]},
+            {"id": "_gaQZ0hWMSI", "date": "2023-12-11", "title": "Kamakura", "desc": "Temples and shrines among the autumn leaves, south of Tokyo.", "stops": [14, 15], "places": [["Jochi-ji 浄智寺", "Zen temple with a bell-tower gate"], ["Zeniarai Benten 銭洗弁財天", "wash your money here and it is said to multiply"]]},
+            {"id": "a5-iwfphm5o", "date": "2023-12-12", "title": "Top of Yebisu, Tokyo", "desc": "The view from the 38th and 39th floors.", "stops": [16], "places": [["Yebisu Garden Place Tower 恵比寿ガーデンプレイスタワー", "free city views from the restaurant floors"]]},
             {"id": "cIsfjeI9JRE", "date": "2023-12-13", "title": "Tonkatsu Nanaido, Shibuya", "desc": "An hour's wait before opening, to be second in line.", "stops": [17]}
         ];
 
@@ -259,6 +264,14 @@
             $('#strip').appendChild(b);
         });
 
+        // What is in the video: each name opens in Google Maps.
+        function placeList(places) {
+            return places.length ? "<ul class='places'>" + places.map(function(p) {
+                return "<li><a target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(p[0]).replace(/'/g, '%27') + "'>" + p[0] + "</a> " + p[1] + "</li>";
+            }).join('') + "</ul>" : '';
+        }
+
         function go(i, play) {
             if (i < 0 || i >= N || i === cur) return;
             var s = slides[i], p = parts(s.date);
@@ -269,7 +282,7 @@
             $('#cap').innerHTML = "<div class='when'><span>" + (s.intro ? 'Overview' : p.long + " &middot; Day " + p.day) + "</span>" +
                 "<a class='yt' href='https://www.youtube.com/watch?v=" + s.id + "' target='_blank' rel='noopener'>Watch on YouTube &#8599;</a></div>" +
                 "<h2>" + s.title + "</h2><p>" + s.desc +
-                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>";
+                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>" + placeList(s.places || []);
             $('#count').textContent = (i + 1) + ' / ' + N;
             $('.prev').disabled = i === 0;
             $('.next').disabled = i === N - 1;

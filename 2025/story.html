@@ -33,6 +33,10 @@
         #cap h2 { margin: 3px 0 0; font-size: 22px; color: #fff; }
         #cap p { margin: 4px 0 0; font-size: 14px; color: #ccc; }
 
+        #cap .places { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; color: #aaa; line-height: 1.45; }
+        #cap .places a { color: #fff; font-weight: bold; text-decoration: none; }
+        #cap .places a:hover { text-decoration: underline; }
+
         #controls { padding: 4px 12px 10px; background: #1b1b1b; }
         #controls .row { display: flex; align-items: center; gap: 8px; }
         #controls button { background: #2a2a2a; color: #eee; border: 1px solid #3a3a3a; border-radius: 6px; font-size: 14px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
@@ -75,6 +79,7 @@
             #cap { padding: 8px 12px 6px; }
             #cap h2 { font-size: 18px; }
             #cap p { font-size: 13px; }
+            #cap .places { font-size: 12px; margin-top: 5px; max-height: 5.8em; overflow-y: auto; }
             #cover .card { padding: 14px 18px; }
             #cover h2 { font-size: 20px; }
             #cover p { margin-bottom: 10px; }
@@ -147,19 +152,19 @@
         ];
         // One slide per video; stops = indexes into the list above. The route is drawn up to the last of them.
         var slides = [
-            {"id": "rC4wscBixDQ", "date": "2025-12-05", "title": "Taipei to Taichung", "desc": "Yehliu Geopark, the old railway station at Shengxing, sunset at Gaomei Wetlands, then Fengjia Night Market.", "stops": [0, 1, 2, 3, 4]},
-            {"id": "sRdfcyL5Gqc", "date": "2025-12-06", "title": "Taichung & Lukang", "desc": "Ice cream and pineapple cakes at Miyahara, lunch at Wuqi Fishing Harbor, then Lukang Old Street.", "stops": [4, 5]},
-            {"id": "B9DnwgkdOGE", "date": "2025-12-07", "title": "Taichung to Sun Moon Lake", "desc": "Zhong She Flower Market, the Wufeng Lin Family Mansion, and pineapple cake at SunnyHills on the way to the lake.", "stops": [6, 7, 8]},
-            {"id": "5TzyzFMtVLg", "date": "2025-12-08", "title": "Sun Moon Lake to Alishan", "desc": "A boat tour on the lake, soy sauce and lunch on Xiluo Old Street, then the Xiding tea plantation.", "stops": [8, 9, 10]},
-            {"id": "HUZyQQjoCYw", "date": "2025-12-09", "title": "Alishan to Tainan", "desc": "Sunrise, the forest train and a trail walk, then Fenqihu Old Street on the way down.", "stops": [10, 11, 12]},
-            {"id": "1SWCwvlyBuQ", "date": "2025-12-10", "title": "Tainan to Kaohsiung", "desc": "Black-faced spoonbills, Hayashi Department Store, the Dragon and Tiger Pagodas, and Sizihwan.", "stops": [12, 13]},
-            {"id": "leWWCbLzSSs", "date": "2025-12-11", "title": "Kaohsiung to Kenting", "desc": "Pier-2 Art Center, the light dome at Formosa Boulevard station, then Kenting beach and Sail Rock.", "stops": [13, 14, 15]},
-            {"id": "p5XP3JaPltc", "date": "2025-12-13", "title": "Biking in Chishang", "desc": "Quiet country roads and green rice fields, out to the Takeshi Kaneshiro Tree.", "stops": [16], "long": ["9f9r_hDZuew", "24 min"]},
-            {"id": "ANRzO-s6sos", "date": "2025-12-13", "title": "Chishang to Hualien", "desc": "Rice fields and Mr. Brown Avenue, then Yuchang Road to the east coast and Shitiping.", "stops": [16, 17, 18]},
-            {"id": "RyhTnJvDD_E", "date": "2025-12-14", "title": "Hualien to Jiaoxi", "desc": "Bald cypress trees, the Taroko entrance, Qingshui Cliffs and seafood at Nanfang'ao, ending at a hot spring town.", "stops": [18, 19, 20]},
-            {"id": "9Lm0nElVCR0", "date": "2025-12-15", "title": "Shifen, Jiufen & Taipei", "desc": "Sky lanterns at Shifen and Jiufen Old Street, then back to Taipei to finish the loop.", "stops": [21, 22]},
-            {"id": "d5L3odXjE4k", "date": "2025-12-16", "title": "Xingtian Temple, Taipei", "desc": "An extra day in Taipei: breakfast at Xiduo Shi, the temple, and lunch at Simple Kaffa.", "stops": [23]},
-            {"id": "lAcBO75qbOU", "date": "2025-12-17", "title": "Taipei 101 & Huashan", "desc": "Soy milk breakfast, Taipei 101, lunch at The Carp, and Huashan 1914 Creative Park.", "stops": [24, 25]}
+            {"id": "rC4wscBixDQ", "date": "2025-12-05", "title": "Taipei to Taichung", "desc": "Down the west coast on the first day of the round-island tour.", "stops": [0, 1, 2, 3, 4], "places": [["Yehliu Geopark 野柳地質公園", "the Queen's Head rock"], ["Shengxing Station 勝興車站", "historic mountain railway station"], ["Gaomei Wetlands 高美濕地", "sunset with windmills"], ["Fengjia Night Market 逢甲夜市", "Taichung's big night market"]]},
+            {"id": "sRdfcyL5Gqc", "date": "2025-12-06", "title": "Taichung & Lukang", "desc": "A day of food and old streets.", "stops": [4, 5], "places": [["Miyahara 宮原眼科", "ice cream in a former eye clinic"], ["Wuqi Fishing Harbor 梧棲漁港", "seafood lunch"], ["Lukang Old Street 鹿港老街", "one of Taiwan's oldest towns"]]},
+            {"id": "B9DnwgkdOGE", "date": "2025-12-07", "title": "Taichung to Sun Moon Lake", "desc": "Flowers, a family mansion and cake on the way to the lake.", "stops": [6, 7, 8], "places": [["Zhong She Flower Market 中社觀光花市", "seasonal flower fields"], ["Wufeng Lin Family Mansion 霧峰林家宅園", "grand Qing-era family home"], ["SunnyHills 微熱山丘 南投", "pineapple cakes"], ["Sun Moon Lake 日月潭", "Taiwan's largest lake"]]},
+            {"id": "5TzyzFMtVLg", "date": "2025-12-08", "title": "Sun Moon Lake to Alishan", "desc": "From the lake up into the tea mountains.", "stops": [8, 9, 10], "places": [["Sun Moon Lake 日月潭", "boat tour"], ["Xiluo Old Street 西螺老街", "soy sauce town"], ["Xiding 隙頂", "hillside tea fields, known for seas of cloud"]]},
+            {"id": "HUZyQQjoCYw", "date": "2025-12-09", "title": "Alishan to Tainan", "desc": "An early start in the mountains, then down to Tainan.", "stops": [10, 11, 12], "places": [["Alishan 阿里山", "sunrise, giant trees and the forest railway"], ["Fenqihu Old Street 奮起湖老街", "famous railway bento"]]},
+            {"id": "1SWCwvlyBuQ", "date": "2025-12-10", "title": "Tainan to Kaohsiung", "desc": "Birds, a grand old department store and a harbor sunset.", "stops": [12, 13], "places": [["Black-faced Spoonbill Conservatory 黑面琵鷺保育管理中心", "winter home of a rare bird"], ["Hayashi Department Store 林百貨", "opened in 1932"], ["Dragon and Tiger Pagodas 龍虎塔", "in by the dragon, out by the tiger, for luck"], ["Sizihwan 西子灣", "Kaohsiung's sunset spot"]]},
+            {"id": "leWWCbLzSSs", "date": "2025-12-11", "title": "Kaohsiung to Kenting", "desc": "From the harbor city to the southern beaches.", "stops": [13, 14, 15], "places": [["Pier-2 Art Center 駁二藝術特區", "old warehouses turned art district"], ["Dome of Light 美麗島站 光之穹頂", "giant glass ceiling in the metro"], ["Sail Rock 船帆石", "sea stack off Kenting"]]},
+            {"id": "p5XP3JaPltc", "date": "2025-12-13", "title": "Biking in Chishang", "desc": "Quiet country roads and green rice fields, out to the Takeshi Kaneshiro Tree.", "stops": [16], "long": ["9f9r_hDZuew", "24 min"], "places": [["Takeshi Kaneshiro Tree 金城武樹", "made famous by an airline ad"]]},
+            {"id": "ANRzO-s6sos", "date": "2025-12-13", "title": "Chishang to Hualien", "desc": "Out of the rice valley and up the east coast.", "stops": [16, 17, 18], "places": [["Mr. Brown Avenue 伯朗大道", "straight road through the rice, with no power poles"], ["Shitiping 石梯坪", "stepped volcanic shoreline"], ["Qixingtan 七星潭", "pebble beach in Hualien"]]},
+            {"id": "RyhTnJvDD_E", "date": "2025-12-14", "title": "Hualien to Jiaoxi", "desc": "Up the cliff coast to a hot spring town.", "stops": [18, 19, 20], "places": [["Taroko 太魯閣", "entrance to the marble gorge"], ["Qingshui Cliffs 清水斷崖", "mountains dropping straight into the Pacific"], ["Nanfang'ao 南方澳漁港", "busy fishing harbor"], ["Jiaoxi 礁溪溫泉", "hot spring town"]]},
+            {"id": "9Lm0nElVCR0", "date": "2025-12-15", "title": "Shifen, Jiufen & Taipei", "desc": "The last day of the tour, closing the loop in Taipei.", "stops": [21, 22], "places": [["Shifen 十分", "sky lanterns released from the railway tracks"], ["Jiufen Old Street 九份老街", "lantern-lit lanes in an old gold-mining town"]]},
+            {"id": "d5L3odXjE4k", "date": "2025-12-16", "title": "Xingtian Temple, Taipei", "desc": "An extra day in Taipei.", "stops": [23], "places": [["Xingtian Temple 行天宮", "busy temple to Guan Yu"], ["Simple Kaffa 興波咖啡", "cafe of a world barista champion"]]},
+            {"id": "lAcBO75qbOU", "date": "2025-12-17", "title": "Taipei 101 & Huashan", "desc": "One last day in the city.", "stops": [24, 25], "places": [["Taipei 101 台北101", "once the world's tallest building"], ["Huashan 1914 華山1914文化創意產業園區", "old winery turned creative park"]]}
         ];
 
         var typeColors = { transit: '#34495e', city: '#8e44ad', nature: '#27ae60', onsen: '#e74c3c' };
@@ -255,6 +260,14 @@
             $('#strip').appendChild(b);
         });
 
+        // What is in the video: each name opens in Google Maps.
+        function placeList(places) {
+            return places.length ? "<ul class='places'>" + places.map(function(p) {
+                return "<li><a target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(p[0]).replace(/'/g, '%27') + "'>" + p[0] + "</a> " + p[1] + "</li>";
+            }).join('') + "</ul>" : '';
+        }
+
         function go(i, play) {
             if (i < 0 || i >= N || i === cur) return;
             var s = slides[i], p = parts(s.date);
@@ -265,7 +278,7 @@
             $('#cap').innerHTML = "<div class='when'><span>" + p.long + " &middot; Day " + p.day + "</span>" +
                 "<a class='yt' href='https://www.youtube.com/watch?v=" + s.id + "' target='_blank' rel='noopener'>Watch on YouTube &#8599;</a></div>" +
                 "<h2>" + s.title + "</h2><p>" + s.desc +
-                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>";
+                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>" + placeList(s.places || []);
             $('#count').textContent = (i + 1) + ' / ' + N;
             $('.prev').disabled = i === 0;
             $('.next').disabled = i === N - 1;

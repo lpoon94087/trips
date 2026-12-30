@@ -33,6 +33,10 @@
         #cap h2 { margin: 3px 0 0; font-size: 22px; color: #fff; }
         #cap p { margin: 4px 0 0; font-size: 14px; color: #ccc; }
 
+        #cap .places { list-style: none; margin: 7px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; color: #aaa; line-height: 1.45; }
+        #cap .places a { color: #fff; font-weight: bold; text-decoration: none; }
+        #cap .places a:hover { text-decoration: underline; }
+
         #controls { padding: 4px 12px 10px; background: #1b1b1b; }
         #controls .row { display: flex; align-items: center; gap: 8px; }
         #controls button { background: #2a2a2a; color: #eee; border: 1px solid #3a3a3a; border-radius: 6px; font-size: 14px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
@@ -75,6 +79,7 @@
             #cap { padding: 8px 12px 6px; }
             #cap h2 { font-size: 18px; }
             #cap p { font-size: 13px; }
+            #cap .places { font-size: 12px; margin-top: 5px; max-height: 5.8em; overflow-y: auto; }
             #cover .card { padding: 14px 18px; }
             #cover h2 { font-size: 20px; }
             #cover p { margin-bottom: 10px; }
@@ -149,20 +154,20 @@
         ];
         // One slide per video; stops = indexes into the list above. The route is drawn up to the last of them.
         var slides = [
-            {"id": "e9IvHzPoTOE", "date": "2024-11-28", "title": "Kyoto", "desc": "First full day in Kyoto. The plan was Kiyomizu-dera, the old lanes below it, and Gion.", "stops": [2, 3]},
-            {"id": "FTcJ3d0pP2Y", "date": "2024-11-29", "title": "Kyoto by e-bike", "desc": "Kitano Tenmangu, Genko-an, 1,000-year-old aburi mochi and the dry garden at Zuiho-in.", "stops": [4, 5, 6]},
-            {"id": "HMDpfcjFqRw", "date": "2024-11-30", "title": "Ruriko-in, Yase", "desc": "A temple famous for its autumn maples.", "stops": [8]},
-            {"id": "zQfXZM2Pjmg", "date": "2024-12-01", "title": "Heian Shrine, Kyoto", "desc": "The great gate, and pond gardens with a covered wooden bridge.", "stops": [10]},
-            {"id": "TnZrVdwpMJ8", "date": "2024-12-02", "title": "Sanzen-in, Ohara", "desc": "Moss gardens and tall cedars north of Kyoto.", "stops": [12]},
-            {"id": "U_PaEKxZCSI", "date": "2024-12-02", "title": "Kibune to Kurama hike", "desc": "Over the mountain from Kifune Shrine to Kurama-dera, with an onsen at the end of the trail.", "stops": [13, 14]},
-            {"id": "Ckp2SvtgL0U", "date": "2024-12-03", "title": "Miho Museum, Shiga", "desc": "A mountain museum reached by a tunnel and a suspension bridge.", "stops": [15]},
-            {"id": "apvz-_4t1l0", "date": "2024-12-04", "title": "Adashino Nenbutsu-ji, Arashiyama", "desc": "Thousands of small stone Buddhas.", "stops": [16]},
-            {"id": "D7MVTg2JXIg", "date": "2024-12-05", "title": "Arashiyama, Kyoto", "desc": "By the river, on the western edge of Kyoto.", "stops": [17]},
-            {"id": "IsoF1crgoWE", "date": "2024-12-05", "title": "Saiho-ji (Moss Temple), Kyoto", "desc": "Sutra copying, then a walk around the moss garden.", "stops": [18]},
-            {"id": "Se2gRr18Ljg", "date": "2024-12-06", "title": "Sakai, Osaka", "desc": "The bicycle museum and Sakai's handmade kitchen knives.", "stops": [19, 20]},
-            {"id": "mJeULyINIVo", "date": "2024-12-07", "title": "Naoshima", "desc": "The art island by e-bike: pumpkins, museums and the Honmura art houses.", "stops": [22, 23], "long": ["YGR3_dRJLwo", "28 min"]},
-            {"id": "DjhfQKLxkSs", "date": "2024-12-08", "title": "Ritsurin Garden, Takamatsu", "desc": "Udon worth a 45-minute line, then a landscape garden with ponds and bridges.", "stops": [24, 25]},
-            {"id": "WYngQzumNFI", "date": "2024-12-09", "title": "Himeji Castle", "desc": "Last stop before the flight home, with a volunteer guide.", "stops": [26]}
+            {"id": "e9IvHzPoTOE", "date": "2024-11-28", "title": "Kyoto", "desc": "First full day in Kyoto, with the maples in full color.", "stops": [2, 3], "places": [["Kiyomizu-dera 清水寺", "hillside temple with a huge wooden stage"], ["Higashiyama 東山", "old lanes below the temple"]]},
+            {"id": "FTcJ3d0pP2Y", "date": "2024-11-29", "title": "Kyoto by e-bike", "desc": "Temples, shrines and a very old snack shop in north-west Kyoto.", "stops": [4, 5, 6], "places": [["Kamishichiken 上七軒", "Kyoto's oldest geisha district"], ["Kitano Tenmangu 北野天満宮", "shrine to the god of learning"], ["Genko-an 源光庵", "blood-stained ceiling"], ["Ichimonjiya 一文字屋和輔", "1,000-year-old grilled mochi shop"], ["Zuiho-in 瑞峯院", "rock garden by Mirei Shigemori, 1961"]]},
+            {"id": "HMDpfcjFqRw", "date": "2024-11-30", "title": "Ruriko-in, Yase", "desc": "Peak autumn color in the hills north-east of Kyoto.", "stops": [8], "places": [["Ruriko-in 瑠璃光院", "maples reflected in polished tabletops"]]},
+            {"id": "zQfXZM2Pjmg", "date": "2024-12-01", "title": "Heian Shrine, Kyoto", "desc": "A shrine built in 1895 for Kyoto's 1,100th anniversary.", "stops": [10], "places": [["Heian Shrine 平安神宮", "scaled-down copy of the old imperial palace"], ["Otenmon 応天門", "the great red gate"], ["Shin'en 神苑", "pond gardens with a covered bridge"]]},
+            {"id": "TnZrVdwpMJ8", "date": "2024-12-02", "title": "Sanzen-in, Ohara", "desc": "A quiet mountain village north of Kyoto.", "stops": [12], "places": [["Sanzen-in 三千院", "moss garden under tall cedars"]]},
+            {"id": "U_PaEKxZCSI", "date": "2024-12-02", "title": "Kibune to Kurama hike", "desc": "Over the mountain from one village to the next, with a hot spring at the end.", "stops": [13, 14], "places": [["Kifune Shrine 貴船神社", "lantern-lined stone steps"], ["Kurama-dera 鞍馬寺", "mountain temple of tengu legends"], ["Kurama Onsen くらま温泉", "hot spring at the end of the trail"]]},
+            {"id": "Ckp2SvtgL0U", "date": "2024-12-03", "title": "Miho Museum, Shiga", "desc": "The way in was the highlight.", "stops": [15], "places": [["Miho Museum", "I. M. Pei's mountain museum, reached by a tunnel and a suspension bridge"]]},
+            {"id": "apvz-_4t1l0", "date": "2024-12-04", "title": "Adashino Nenbutsu-ji, Arashiyama", "desc": "Thousands of small stone Buddhas.", "stops": [16], "places": [["Adashino Nenbutsu-ji 化野念仏寺", "stone figures for the forgotten dead, with a small bamboo grove behind"]]},
+            {"id": "D7MVTg2JXIg", "date": "2024-12-05", "title": "Arashiyama, Kyoto", "desc": "Autumn on the western edge of Kyoto.", "stops": [17], "places": [["Arashiyama 嵐山", "riverside hills famous for autumn color"]]},
+            {"id": "IsoF1crgoWE", "date": "2024-12-05", "title": "Saiho-ji (Moss Temple), Kyoto", "desc": "Sutra copying, then a walk around the moss garden.", "stops": [18], "places": [["Saiho-ji 西芳寺", "the Moss Temple, a World Heritage garden seen by reservation only"]]},
+            {"id": "Se2gRr18Ljg", "date": "2024-12-06", "title": "Sakai, Osaka", "desc": "A city of makers, just south of Osaka.", "stops": [19, 20], "places": [["Bicycle Museum 自転車博物館", "Sakai is the home of Japan's bicycle industry"], ["Sakai Traditional Crafts Museum 堺伝匠館", "kitchen knives and other local crafts"]]},
+            {"id": "mJeULyINIVo", "date": "2024-12-07", "title": "Naoshima", "desc": "The art island of the Seto Inland Sea, by e-bike.", "stops": [22, 23], "long": ["YGR3_dRJLwo", "28 min"], "places": [["Kusama's Pumpkins 直島 南瓜", "one red, one yellow, by the sea"], ["Chichu Art Museum 地中美術館", "Tadao Ando's underground museum"], ["Benesse House ベネッセハウス", "museum and hotel in one"], ["Honmura Art Houses 直島 家プロジェクト", "old village houses turned into art"]]},
+            {"id": "DjhfQKLxkSs", "date": "2024-12-08", "title": "Ritsurin Garden, Takamatsu", "desc": "Udon worth a 45-minute line, then a landscape garden with ponds and bridges.", "stops": [24, 25], "places": [["Udon Baka Ichidai うどんバカ一代", "famous Takamatsu udon shop"], ["Ritsurin Garden 栗林公園", "one of Japan's great feudal-era gardens"]]},
+            {"id": "WYngQzumNFI", "date": "2024-12-09", "title": "Himeji Castle", "desc": "Last stop before the flight home, with a volunteer guide.", "stops": [26], "places": [["Himeji Castle 姫路城", "the White Heron, a World Heritage original from the 1600s"]]}
         ];
 
         var typeColors = { transit: '#34495e', city: '#8e44ad', nature: '#27ae60' };
@@ -258,6 +263,14 @@
             $('#strip').appendChild(b);
         });
 
+        // What is in the video: each name opens in Google Maps.
+        function placeList(places) {
+            return places.length ? "<ul class='places'>" + places.map(function(p) {
+                return "<li><a target='_blank' rel='noopener' href='https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(p[0]).replace(/'/g, '%27') + "'>" + p[0] + "</a> " + p[1] + "</li>";
+            }).join('') + "</ul>" : '';
+        }
+
         function go(i, play) {
             if (i < 0 || i >= N || i === cur) return;
             var s = slides[i], p = parts(s.date);
@@ -268,7 +281,7 @@
             $('#cap').innerHTML = "<div class='when'><span>" + p.long + " &middot; Day " + p.day + "</span>" +
                 "<a class='yt' href='https://www.youtube.com/watch?v=" + s.id + "' target='_blank' rel='noopener'>Watch on YouTube &#8599;</a></div>" +
                 "<h2>" + s.title + "</h2><p>" + s.desc +
-                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>";
+                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>" + placeList(s.places || []);
             $('#count').textContent = (i + 1) + ' / ' + N;
             $('.prev').disabled = i === 0;
             $('.next').disabled = i === N - 1;
