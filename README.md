@@ -24,6 +24,10 @@
 - [Japan 2023 Map](https://lpoon94087.github.io/trips/2023/japan.html) — Kagoshima → Kirishima → Izumi → Ibusuki → Sakurajima → Tokyo, a birding trip with video links (Nov 26 – Dec 13)
 - [Japan 2023 Slideshow](https://lpoon94087.github.io/trips/2023/story.html) — The map and the daily videos side by side, with the route drawing itself from one video to the next
 
+## 2019
+
+- [Japan + Hong Kong 2019 Itinerary](2019/itinerary.md) — Tokyo → Sapporo → Lake Toya → Hakodate → Tokyo → Hong Kong, day by day (Oct 20 – Nov 5)
+
 ## 2017
 
 - [Japan 2017 Photo Map](https://lpoon94087.github.io/trips/2017/japan.html) — Tokyo → Kanazawa → Shirakawa-go → Kyoto → Osaka, with photos and videos at each stop (Oct 1–14)
