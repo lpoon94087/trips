@@ -12,6 +12,7 @@
 ## 2025
 
 - [Taiwan Round-Island Map](https://lpoon94087.github.io/trips/2025/taiwan.html) — interactive map with daily video links (Dec 5–17)
+- [Taiwan 2025 Slideshow](https://lpoon94087.github.io/trips/2025/story.html) — The map and the daily videos side by side, with the route drawing itself from one video to the next
 
 ## 2024
 
