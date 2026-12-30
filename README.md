@@ -13,6 +13,10 @@
 
 - [Taiwan Round-Island Map](https://lpoon94087.github.io/trips/2025/taiwan.html) — interactive map with daily video links (Dec 5–17)
 
+## 2024
+
+- [Japan 2024 Map](https://lpoon94087.github.io/trips/2024/japan.html) — Kyoto → Arashiyama → Sakai → Okayama → Naoshima → Himeji, with video links (Nov 27 – Dec 9)
+
 ## 2017
 
 - [Japan 2017 Photo Map](https://lpoon94087.github.io/trips/2017/japan.html) — Tokyo → Kanazawa → Shirakawa-go → Kyoto → Osaka, with photos and videos at each stop (Oct 1–14)
