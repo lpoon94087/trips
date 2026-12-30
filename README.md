@@ -28,3 +28,8 @@
 ## 2017
 
 - [Japan 2017](https://lpoon94087.github.io/trips/2017/story.html) — Oct 1–14: Tokyo → Kanazawa → Shirakawa-go → Kyoto → Osaka (photos and videos)
+
+## 2014
+
+- [Korea 2014](https://lpoon94087.github.io/trips/2014/story.html) — Apr 1–11: Jeju Island → Seoul (photos and videos)
+- [Korea 2014 photo essay](https://lpoon94087.github.io/trips/2014/essay/) — the same trip as a story in six chapters, with history and background on each place
