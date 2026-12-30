@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Japan 2024 Story</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- YouTube's embedded player refuses to play without a Referer. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; font-family: 'Helvetica Neue', Arial, sans-serif; background: #141414; color: #eee; display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+        #header { background: #1e3150; color: #fff; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 1000; }
+        h1 { margin: 0; font-size: 18px; letter-spacing: 1px; }
+        h1 span { font-weight: normal; color: #b3c1d6; font-size: 13px; letter-spacing: 0; margin-left: 8px; }
+        .links { display: flex; gap: 8px; }
+        .links a { color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; border: 1px solid #5d7394; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+        .links a:hover { background: #2b4268; }
+
+        #main { flex: 1; display: flex; min-height: 0; }
+        #map { flex: 0 0 40%; z-index: 1; background: #ddd; }
+        #stage { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+
+        #video { flex: 1; position: relative; min-height: 0; background: #000; }
+        #video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        #cap { padding: 12px 16px 8px; background: #1b1b1b; border-top: 1px solid #2a2a2a; }
+        #cap:empty { display: none; }
+        #cap .when { font-size: 13px; color: #b3c1d6; display: flex; gap: 12px; }
+        #cap .yt { margin-left: auto; color: #9fb4d6; text-decoration: none; white-space: nowrap; }
+        #cap p a { color: #9fb4d6; white-space: nowrap; }
+        #cap .yt:hover { text-decoration: underline; }
+        #cap h2 { margin: 3px 0 0; font-size: 22px; color: #fff; }
+        #cap p { margin: 4px 0 0; font-size: 14px; color: #ccc; }
+
+        #controls { padding: 4px 12px 10px; background: #1b1b1b; }
+        #controls .row { display: flex; align-items: center; gap: 8px; }
+        #controls button { background: #2a2a2a; color: #eee; border: 1px solid #3a3a3a; border-radius: 6px; font-size: 14px; height: 32px; padding: 0 12px; cursor: pointer; white-space: nowrap; }
+        #controls button:hover:enabled { background: #353535; }
+        #controls button:disabled { opacity: 0.4; cursor: default; }
+        #controls label { font-size: 13px; color: #ccc; cursor: pointer; }
+        #controls input { accent-color: #b8432f; vertical-align: -2px; }
+        #count { margin-left: auto; font-size: 12px; color: #aaa; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        #strip { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; position: relative; scrollbar-width: thin; scrollbar-color: #444 transparent; }
+        #strip button { flex: none; width: 96px; height: auto; padding: 0; overflow: hidden; border: 2px solid transparent; font-size: 11px; opacity: 0.65; }
+        #strip button:hover { opacity: 1; }
+        #strip button.on { border-color: #b8432f; opacity: 1; }
+        #strip img { display: block; width: 100%; height: 52px; object-fit: cover; }
+        #strip span { display: block; padding: 3px 0; }
+
+        #cover { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; background: #000 center/cover; padding: 16px; }
+        #cover .card { background: rgba(20,24,32,0.88); border-radius: 14px; padding: 24px 26px; max-width: 420px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        #cover h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: 1px; }
+        #cover p { color: #b3c1d6; font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+        #cover button { background: #b8432f; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 11px 22px; cursor: pointer; }
+        #cover button.ghost { background: none; color: #ccc; font-weight: normal; font-size: 14px; padding: 10px 12px 0; }
+
+        #blocked { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; background: #000 center/cover; }
+        #blocked a { background: #b8432f; color: #fff; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; padding: 12px 22px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+        #blocked small { display: block; font-weight: normal; font-size: 12px; margin-top: 3px; }
+
+        .head-dot { width: 14px; height: 14px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 3px solid #b8432f; animation: pulse 1.6s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(184,67,47,0.6); } 70% { box-shadow: 0 0 0 12px rgba(184,67,47,0); } 100% { box-shadow: 0 0 0 0 rgba(184,67,47,0); } }
+        .stop-label { background: #1e3150; color: #fff; border: none; font-weight: bold; font-size: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+        .leaflet-tooltip-right.stop-label:before { border-right-color: #1e3150; }
+        .leaflet-tooltip-left.stop-label:before { border-left-color: #1e3150; }
+
+        /* Phones and narrow windows: video on top, map below. */
+        @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+            #main { flex-direction: column; }
+            #stage { order: 0; flex: none; }
+            #map { order: 1; flex: 1; min-height: 0; }
+            #video { flex: none; aspect-ratio: 16 / 9; }
+            h1 span { display: none; }
+            #cap { padding: 8px 12px 6px; }
+            #cap h2 { font-size: 18px; }
+            #cap p { font-size: 13px; }
+            #cover .card { padding: 14px 18px; }
+            #cover h2 { font-size: 20px; }
+            #cover p { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <h1>Japan 2024<span>Nov 27 &ndash; Dec 9 &middot; Kyoto &rarr; Sakai &rarr; Naoshima &rarr; Takamatsu &rarr; Himeji</span></h1>
+        <div class="links"><a href="japan.html">&#128506; Map view</a></div>
+    </div>
+    <div id="main">
+        <div id="map"></div>
+        <div id="stage">
+            <div id="video">
+                <div id="player"></div>
+                <div id="blocked"><a target="_blank" rel="noopener">&#9654; Watch on YouTube<small>This video can't be played inside another page</small></a></div>
+                <div id="cover">
+                    <div class="card">
+                        <h2>Japan 2024</h2>
+                        <p>Nov 27 &ndash; Dec 9 &middot; 13 days, 14 videos</p>
+                        <button type="button" class="start">&#9654; Play the trip</button><br>
+                        <button type="button" class="ghost">or step through it yourself</button>
+                    </div>
+                </div>
+            </div>
+            <div id="cap" aria-live="polite"></div>
+            <div id="controls">
+                <div id="strip"></div>
+                <div class="row">
+                    <button type="button" class="prev" title="Previous video (&larr;)">&#9664; Previous</button>
+                    <button type="button" class="next" title="Next video (&rarr;)">Next &#9654;</button>
+                    <label><input type="checkbox" id="auto" checked> Play all in a row</label>
+                    <span id="count"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script>
+        // Same stops and order as japan.html.
+        var stops = [
+            {"name": "Kansai Airport", "lat": 34.4353, "lng": 135.244, "day": "Day 1 · Nov 27", "type": "transit"},
+            {"name": "Kyoto Station area", "lat": 34.9839, "lng": 135.7559, "day": "Day 1 · Nov 27", "type": "transit"},
+            {"name": "Kiyomizu-dera", "lat": 34.9943, "lng": 135.7844, "day": "Day 2 · Nov 28", "type": "city"},
+            {"name": "Yasaka Shrine & Gion", "lat": 35.0036, "lng": 135.7782, "day": "Day 2 · Nov 28", "type": "city"},
+            {"name": "Kitano Tenmangu", "lat": 35.0305, "lng": 135.7349, "day": "Day 3 · Nov 29", "type": "city"},
+            {"name": "Genko-an", "lat": 35.0548, "lng": 135.7318, "day": "Day 3 · Nov 29", "type": "city"},
+            {"name": "Daitoku-ji (Zuiho-in)", "lat": 35.0421, "lng": 135.7454, "day": "Day 3 · Nov 29", "type": "city"},
+            {"name": "Nishiki Market", "lat": 35.005, "lng": 135.7655, "day": "Day 3 · Nov 29", "type": "city"},
+            {"name": "Ruriko-in", "lat": 35.0634, "lng": 135.8085, "day": "Day 4 · Nov 30", "type": "nature"},
+            {"name": "Kyoto Botanical Garden", "lat": 35.0483, "lng": 135.7629, "day": "Day 4 · Nov 30", "type": "nature"},
+            {"name": "Heian Shrine", "lat": 35.0161, "lng": 135.7828, "day": "Day 5 · Dec 1", "type": "city"},
+            {"name": "Ginkaku-ji & Philosopher's Path", "lat": 35.0269, "lng": 135.7983, "day": "Day 5 · Dec 1", "type": "city"},
+            {"name": "Sanzen-in, Ohara", "lat": 35.1196, "lng": 135.8349, "day": "Day 6 · Dec 2", "type": "nature"},
+            {"name": "Kibune", "lat": 35.1219, "lng": 135.7629, "day": "Day 6 · Dec 2", "type": "nature"},
+            {"name": "Kurama", "lat": 35.1179, "lng": 135.7706, "day": "Day 6 · Dec 2", "type": "nature"},
+            {"name": "Miho Museum", "lat": 34.9146, "lng": 136.0183, "day": "Day 7 · Dec 3", "type": "city"},
+            {"name": "Adashino Nenbutsu-ji", "lat": 35.0269, "lng": 135.6646, "day": "Day 8 · Dec 4", "type": "city"},
+            {"name": "Arashiyama", "lat": 35.0129, "lng": 135.6777, "day": "Day 8-9 · Dec 4-5", "type": "nature"},
+            {"name": "Saiho-ji (Moss Temple)", "lat": 34.9923, "lng": 135.6836, "day": "Day 9 · Dec 5", "type": "nature"},
+            {"name": "Sakai: Bicycle Museum", "lat": 34.579, "lng": 135.4845, "day": "Day 10 · Dec 6", "type": "city"},
+            {"name": "Sakai: Traditional Crafts Museum", "lat": 34.5829, "lng": 135.4774, "day": "Day 10 · Dec 6", "type": "city"},
+            {"name": "Okayama", "lat": 34.6664, "lng": 133.9177, "day": "Day 10-13 · Dec 6-9", "type": "transit"},
+            {"name": "Naoshima: Chichu Art Museum", "lat": 34.4478, "lng": 133.9847, "day": "Day 11 · Dec 7", "type": "city"},
+            {"name": "Naoshima: Honmura Art Houses", "lat": 34.4603, "lng": 133.9951, "day": "Day 11 · Dec 7", "type": "city"},
+            {"name": "Udon Baka Ichidai, Takamatsu", "lat": 34.3368, "lng": 134.0586, "day": "Day 12 · Dec 8", "type": "city"},
+            {"name": "Ritsurin Garden, Takamatsu", "lat": 34.3295, "lng": 134.0439, "day": "Day 12 · Dec 8", "type": "nature"},
+            {"name": "Himeji Castle", "lat": 34.8393, "lng": 134.694, "day": "Day 13 · Dec 9", "type": "city"},
+            {"name": "Kansai Airport (Home)", "lat": 34.4353, "lng": 135.244, "day": "Day 13 · Dec 9", "type": "transit"}
+        ];
+        // One slide per video; stops = indexes into the list above. The route is drawn up to the last of them.
+        var slides = [
+            {"id": "e9IvHzPoTOE", "date": "2024-11-28", "title": "Kyoto", "desc": "First full day in Kyoto. The plan was Kiyomizu-dera, the old lanes below it, and Gion.", "stops": [2, 3]},
+            {"id": "FTcJ3d0pP2Y", "date": "2024-11-29", "title": "Kyoto by e-bike", "desc": "Kitano Tenmangu, Genko-an, 1,000-year-old aburi mochi and the dry garden at Zuiho-in.", "stops": [4, 5, 6]},
+            {"id": "HMDpfcjFqRw", "date": "2024-11-30", "title": "Ruriko-in, Yase", "desc": "A temple famous for its autumn maples.", "stops": [8]},
+            {"id": "zQfXZM2Pjmg", "date": "2024-12-01", "title": "Heian Shrine, Kyoto", "desc": "The great gate, and pond gardens with a covered wooden bridge.", "stops": [10]},
+            {"id": "TnZrVdwpMJ8", "date": "2024-12-02", "title": "Sanzen-in, Ohara", "desc": "Moss gardens and tall cedars north of Kyoto.", "stops": [12]},
+            {"id": "U_PaEKxZCSI", "date": "2024-12-02", "title": "Kibune to Kurama hike", "desc": "Over the mountain from Kifune Shrine to Kurama-dera, with an onsen at the end of the trail.", "stops": [13, 14]},
+            {"id": "Ckp2SvtgL0U", "date": "2024-12-03", "title": "Miho Museum, Shiga", "desc": "A mountain museum reached by a tunnel and a suspension bridge.", "stops": [15]},
+            {"id": "apvz-_4t1l0", "date": "2024-12-04", "title": "Adashino Nenbutsu-ji, Arashiyama", "desc": "Thousands of small stone Buddhas.", "stops": [16]},
+            {"id": "D7MVTg2JXIg", "date": "2024-12-05", "title": "Arashiyama, Kyoto", "desc": "By the river, on the western edge of Kyoto.", "stops": [17]},
+            {"id": "IsoF1crgoWE", "date": "2024-12-05", "title": "Saiho-ji (Moss Temple), Kyoto", "desc": "Sutra copying, then a walk around the moss garden.", "stops": [18]},
+            {"id": "Se2gRr18Ljg", "date": "2024-12-06", "title": "Sakai, Osaka", "desc": "The bicycle museum and Sakai's handmade kitchen knives.", "stops": [19, 20]},
+            {"id": "mJeULyINIVo", "date": "2024-12-07", "title": "Naoshima", "desc": "The art island by e-bike: pumpkins, museums and the Honmura art houses.", "stops": [22, 23], "long": ["YGR3_dRJLwo", "28 min"]},
+            {"id": "DjhfQKLxkSs", "date": "2024-12-08", "title": "Ritsurin Garden, Takamatsu", "desc": "Udon worth a 45-minute line, then a landscape garden with ponds and bridges.", "stops": [24, 25]},
+            {"id": "WYngQzumNFI", "date": "2024-12-09", "title": "Himeji Castle", "desc": "Last stop before the flight home, with a volunteer guide.", "stops": [26]}
+        ];
+
+        var typeColors = { transit: '#34495e', city: '#8e44ad', nature: '#27ae60' };
+        var N = slides.length, cur = -1;
+        var $ = function(q) { return document.querySelector(q); };
+        var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = { 11: 'November', 12: 'December' };
+        function parts(date) {
+            var d = new Date(date + 'T00:00:00Z'), m = d.getUTCMonth() + 1, n = d.getUTCDate();
+            return { short: MONTHS[m].slice(0, 3) + ' ' + n, long: DAYS[d.getUTCDay()] + ', ' + MONTHS[m] + ' ' + n, day: Math.round((d - Date.UTC(2024, 10, 27)) / 86400000) + 1 };
+        }
+
+        // ---- Map ----
+        var map = L.map('map', { zoomSnap: 0.5 });
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri, Esri Japan, METI, and the GIS User Community', maxZoom: 18
+        }).addTo(map);
+        var track = stops.map(function(s) { return [s.lat, s.lng]; });
+        L.polyline(track, { color: '#5b6b7f', weight: 2, opacity: 0.5, dashArray: '4, 6' }).addTo(map);
+        var drawn = L.polyline([], { color: '#1e3150', weight: 4, opacity: 0.9, lineJoin: 'round' }).addTo(map);
+        function slideOf(si) { return slides.findIndex(function(s) { return s.stops.indexOf(si) >= 0; }); }
+        var markers = stops.map(function(s, si) {
+            var m = L.circleMarker(track[si], { radius: 6, weight: 2, color: '#fff', fillColor: '#b9bfc8', fillOpacity: 1 }).addTo(map);
+            var n = slideOf(si);
+            if (n >= 0) m.on('click', function() { go(n, true); });
+            return m;
+        });
+        function label(si, on) {
+            markers[si].unbindTooltip().bindTooltip(stops[si].name + (slideOf(si) < 0 ? ' (no video)' : ''),
+                { permanent: on, direction: 'auto', offset: [10, 0], className: 'stop-label' });
+        }
+        stops.forEach(function(s, si) { label(si, false); });
+        var head = L.marker(track[0], { icon: L.divIcon({ className: '', html: "<div class='head-dot'></div>", iconSize: [0, 0] }), interactive: false, zIndexOffset: 1000 }).addTo(map);
+        map.fitBounds(track, { padding: [30, 30] });
+
+        // The drawn line glides forward to the current stop; going back is immediate.
+        var headK = 0, anim = null;
+        function drawTo(f) {
+            var fl = Math.floor(f), pts = track.slice(0, fl + 1);
+            if (f > fl) {
+                var a = track[fl], b = track[fl + 1], t = f - fl;
+                pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+            }
+            drawn.setLatLngs(pts);
+            head.setLatLng(pts[pts.length - 1]);
+        }
+        function routeTo(k) {
+            cancelAnimationFrame(anim);
+            var from = headK, t0 = performance.now();
+            headK = k;
+            if (k <= from) { drawTo(k); return; }
+            (function frame(now) {
+                var t = Math.max(0, Math.min(1, (now - t0) / 1800));
+                drawTo(from + (k - from) * t * t * (3 - 2 * t));
+                if (t < 1) anim = requestAnimationFrame(frame);
+            })(t0);
+        }
+
+        // ---- YouTube player ----
+        var player = null, ready = false, want = null, skip = null, blocked = $('#blocked');
+        function load(id, play) {
+            clearTimeout(skip);
+            blocked.style.display = 'none';
+            want = [id, play];
+            if (ready) play ? player.loadVideoById(id) : player.cueVideoById(id);
+        }
+        window.onYouTubeIframeAPIReady = function() {
+            player = new YT.Player('player', {
+                width: '100%', height: '100%', videoId: slides[0].id, playerVars: { rel: 0, playsinline: 1 },
+                events: {
+                    // Some videos can't be embedded: show a link instead, and move on after a while when playing all.
+                    onError: function() {
+                        if (cur < 0) return;
+                        var id = slides[cur].id, at = cur;
+                        blocked.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)';
+                        blocked.firstChild.href = 'https://www.youtube.com/watch?v=' + id;
+                        blocked.style.display = 'flex';
+                        clearTimeout(skip);
+                        if (want[1]) skip = setTimeout(function() { if ($('#auto').checked && cur === at) go(cur + 1, true); }, 8000);
+                    },
+                    onReady: function() { ready = true; if (want) load(want[0], want[1]); },
+                    onStateChange: function(e) { if (e.data === YT.PlayerState.ENDED && $('#auto').checked && cur < N - 1) go(cur + 1, true); }
+                }
+            });
+        };
+
+        // ---- Slides ----
+        slides.forEach(function(s, i) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.title = s.title;
+            b.innerHTML = "<img alt='' src='https://i.ytimg.com/vi/" + s.id + "/mqdefault.jpg'><span>" + parts(s.date).short + "</span>";
+            b.onclick = function() { go(i, true); };
+            $('#strip').appendChild(b);
+        });
+
+        function go(i, play) {
+            if (i < 0 || i >= N || i === cur) return;
+            var s = slides[i], p = parts(s.date);
+            if (cur >= 0) slides[cur].stops.forEach(function(si) { label(si, false); });
+            cur = i;
+            $('#cover').style.display = 'none';
+            load(s.id, play);
+            $('#cap').innerHTML = "<div class='when'><span>" + p.long + " &middot; Day " + p.day + "</span>" +
+                "<a class='yt' href='https://www.youtube.com/watch?v=" + s.id + "' target='_blank' rel='noopener'>Watch on YouTube &#8599;</a></div>" +
+                "<h2>" + s.title + "</h2><p>" + s.desc +
+                (s.long ? " <a href='https://www.youtube.com/watch?v=" + s.long[0] + "' target='_blank' rel='noopener'>Watch the long version (" + s.long[1] + ") &#8599;</a>" : "") + "</p>";
+            $('#count').textContent = (i + 1) + ' / ' + N;
+            $('.prev').disabled = i === 0;
+            $('.next').disabled = i === N - 1;
+            var strip = $('#strip');
+            [].forEach.call(strip.children, function(b, n) { b.classList.toggle('on', n === i); });
+            strip.scrollTo({ left: strip.children[i].offsetLeft - strip.clientWidth / 2 + 48, behavior: 'smooth' });
+
+            var k = s.stops[s.stops.length - 1];
+            markers.forEach(function(m, si) {
+                var on = s.stops.indexOf(si) >= 0;
+                m.setStyle({ fillColor: si <= k ? typeColors[stops[si].type] : '#b9bfc8', radius: on ? 9 : 6, weight: on ? 3 : 2 });
+            });
+            map.invalidateSize();
+            s.stops.forEach(function(si) { label(si, true); });
+            map.flyToBounds(s.stops.map(function(si) { return track[si]; }), { padding: [70, 70], maxZoom: 13, duration: 1.8 });
+            routeTo(k);
+            try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
+        }
+
+        blocked.firstChild.onclick = function() { clearTimeout(skip); };
+        $('.prev').onclick = function() { go(cur - 1, true); };
+        $('.next').onclick = function() { go(cur + 1, true); };
+        $('#cover .start').onclick = function() { go(0, true); };
+        $('#cover .ghost').onclick = function() { $('#auto').checked = false; go(0, false); };
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+        });
+
+        $('.prev').disabled = true;
+        $('#cover').style.backgroundImage = "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url(https://i.ytimg.com/vi/HMDpfcjFqRw/hqdefault.jpg)";
+        var h = parseInt(location.hash.slice(1), 10);
+        if (h >= 1 && h <= N) go(h - 1, false);
+    </script>
+    <script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>

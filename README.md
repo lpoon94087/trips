@@ -16,6 +16,7 @@
 ## 2024
 
 - [Japan 2024 Map](https://lpoon94087.github.io/trips/2024/japan.html) — Kyoto → Arashiyama → Sakai → Okayama → Naoshima → Himeji, with video links (Nov 27 – Dec 9)
+- [Japan 2024 Slideshow](https://lpoon94087.github.io/trips/2024/story.html) — The map and the daily videos side by side, with the route drawing itself from one video to the next
 
 ## 2017
 
