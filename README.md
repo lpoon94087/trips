@@ -23,6 +23,7 @@
 ## 2019
 
 - [Japan + Hong Kong 2019](https://lpoon94087.github.io/trips/2019/story.html) — Oct 20 – Nov 5: Tokyo → Sapporo → Otaru → Lake Toya → Hakodate → Tokyo → Hong Kong (photos and videos)
+- [Japan + Hong Kong 2019 photo essay](https://lpoon94087.github.io/trips/2019/essay/) — the same trip as a story in six chapters, with history and background on each place
 
 ## 2017
 
