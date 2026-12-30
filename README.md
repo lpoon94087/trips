@@ -26,7 +26,8 @@
 
 ## 2019
 
-- [Japan + Hong Kong 2019 Itinerary](2019/itinerary.md) — Tokyo → Sapporo → Lake Toya → Hakodate → Tokyo → Hong Kong, day by day (Oct 20 – Nov 5)
+- [Japan + Hong Kong 2019 Photo Map](https://lpoon94087.github.io/trips/2019/japan.html) — Tokyo → Sapporo → Lake Toya → Hakodate → Tokyo → Hong Kong, with photos and videos at each stop (Oct 20 – Nov 5)
+- [Japan + Hong Kong 2019 Slideshow](https://lpoon94087.github.io/trips/2019/story.html) — Photos and the map side by side, with the route drawing itself as the slideshow plays (highlights or every photo)
 
 ## 2017
 
