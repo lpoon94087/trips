@@ -2,7 +2,6 @@
 
 ## 2026
 
-- [Nakasendo Itinerary Map](https://lpoon94087.github.io/trips/2026/Nakasendo.html) — interactive map (Osaka → Tokyo)
 - [Japan 2026 Photo Map](https://lpoon94087.github.io/trips/2026/japan.html) — where we actually went, with photos and videos at each stop (Oct 10–24)
 - [Japan 2026 Slideshow](https://lpoon94087.github.io/trips/2026/story.html) — Photos and the map side by side, with the route drawing itself as the slideshow plays (highlights or every photo)
 - [Japan 2026 Comic](https://lpoon94087.github.io/trips/2026/comic.html) — The trip as a 19-page comic book, laid out from the photos
