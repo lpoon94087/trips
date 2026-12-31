@@ -85,6 +85,33 @@
             #controls .row { flex-wrap: wrap; }
             #stopsel { flex: 1 0 100%; }
         }
+        /* larger captions: modest on phones, about double on desktop */
+        #cap { max-height: 170px; overflow-y: auto; flex: none; }
+        #cap b { font-size: 18px; }
+        #cap .when, #cap .gp { font-size: 14px; }
+        #cap .when, #cap .places { color: #d0d0d0; }
+        #cap p { font-size: 15px; line-height: 1.4; color: #e6e6e6; -webkit-line-clamp: 2; }
+        #cap .places { font-size: 15px; }
+        @media (min-width: 1025px) and (min-height: 600px), (min-width: 761px) and (min-height: 600px) and (orientation: landscape) {
+            #cap { max-height: 40vh; padding: 14px 20px 10px; }
+            #cap .top { gap: 4px 14px; }
+            #cap .chip { width: 15px; height: 15px; }
+            #cap b { font-size: 32px; line-height: 1.2; }
+            #cap .when { font-size: 22px; }
+            #cap .gp { font-size: 18px; }
+            #cap p { font-size: 26px; line-height: 1.35; margin-top: 6px; -webkit-line-clamp: none; }
+            #cap .places { font-size: 24px; line-height: 1.4; gap: 2px 28px; margin-top: 8px; }
+        }
+        /* panoramas: photo across the whole window, map small in the bottom left corner */
+        @media (min-width: 1025px) and (min-height: 600px), (min-width: 761px) and (min-height: 600px) and (orientation: landscape) {
+            #main.pano { display: grid; grid-template-columns: 26% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+            #main.pano #stage { display: contents; }
+            #main.pano #photo { grid-area: 1 / 1 / 2 / 3; }
+            #main.pano #map { grid-area: 2 / 1 / 4 / 2; min-height: 230px; }
+            #main.pano #cap { grid-area: 2 / 2; max-height: 34vh; }
+            #main.pano #controls { grid-area: 3 / 2; }
+            #main.pano .leaflet-control-zoom { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -326,6 +353,7 @@
                 el.classList.add('in');
                 var old = shown;
                 shown = el;
+                setPano(el, old);
                 if (old) setTimeout(function() { if (old.pause) old.pause(); old.remove(); }, 500);
                 if (it[2]) {
                     var p = el.play();
@@ -341,6 +369,29 @@
             if (c) c.remove();
             if (showCredit) photo.insertAdjacentHTML('beforeend', "<span class='credit'>" + (it[2] ? 'Video' : 'Photo') + ' by ' + it[3] + '</span>');
         }
+
+        // ---- Panoramas: the photo takes the full width and the map shrinks to the corner. ----
+        var PANO = 1.85, mainEl = document.getElementById('main');  // wider than any ordinary photo (16:9 is 1.78)
+        function setPano(el, old) {
+            var on = el.naturalWidth > PANO * el.naturalHeight;
+            if (on !== mainEl.classList.contains('pano')) {
+                mainEl.classList.toggle('pano', on);
+                if (old) old.style.visibility = 'hidden';  // don't show the old photo jumping to the new size
+            }
+            if (on && innerWidth * (window.devicePixelRatio || 1) > 2000) {
+                var big = new Image();
+                big.onload = function() { if (el === shown) el.src = big.src; };
+                big.src = el.src.replace(/=w\d+-h\d+$/, '=w4000-h2000');
+            }
+        }
+        if (window.ResizeObserver) new ResizeObserver(function() {
+            var a = map.getSize(), el = map.getContainer();
+            if (a.x === el.clientWidth && a.y === el.clientHeight) return;
+            map.invalidateSize({ animate: false });
+            if (cur < 0) return;
+            var it = items[cur], s = stops[it[4]];
+            map.setView(offRoute(it) ? [s.lat, s.lng] : track[it[5]], Math.max(map.getZoom(), el.clientWidth < 500 ? 13.5 : 14.5), { animate: false });
+        }).observe(map.getContainer());
 
         // Sights at the stop: each name opens in Google Maps.
         function placeList(places) {

@@ -6,7 +6,9 @@
 - [Japan 2026 Photo Map](https://lpoon94087.github.io/trips/2026/japan.html) — where we actually went, with photos and videos at each stop (Oct 10–24)
 - [Japan 2026 Slideshow](https://lpoon94087.github.io/trips/2026/story.html) — Photos and the map side by side, with the route drawing itself as the slideshow plays (highlights or every photo)
 - [Japan 2026 Comic](https://lpoon94087.github.io/trips/2026/comic.html) — The trip as a 19-page comic book, laid out from the photos
+- [Japan 2026 photo essay](https://lpoon94087.github.io/trips/2026/essay/) — the same trip as a story in eight chapters, with history and background on each place
 - [Alaska Cruise 2026](https://lpoon94087.github.io/trips/2026/alaska-story.html) — Sep 10–19: Seattle → Ketchikan → Dawes Glacier → Juneau → Skagway → Victoria → Vancouver (photos and videos)
+- [Alaska 2026 photo essay](https://lpoon94087.github.io/trips/2026/alaska-essay/) — the same trip as a story in six chapters, with history and background on each place
 
 ## 2025
 
