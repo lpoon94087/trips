@@ -128,10 +128,19 @@
             #map { flex: 1 1 0; min-height: 0; }
             #controls { padding: 2px 8px 6px; gap: 3px; }
             #controls .row { gap: 5px; }
+            #controls button.play { min-width: 74px; }
             #controls select { order: 1; flex: 1 1 28%; min-width: 0; }
             #stopsel { flex: 1 1 28%; }
         }
         /* end phone layout */
+        /* map toggle */
+        #controls .maptog { font-size: 16px; }
+        #controls .maptog.off { color: #888; background-image: linear-gradient(to top right, transparent 47%, #e0523a 47%, #e0523a 53%, transparent 53%); }
+        #main.nomap #map { display: none; }
+        #main.nomap #stage { flex: 1; }
+        #main.nomap #photo { flex: 1; height: auto; }
+        #main.nomap.pano { grid-template-columns: 0 minmax(0, 1fr); }
+        /* end map toggle */
     </style>
 </head>
 <body>
@@ -179,6 +188,7 @@
                     </select>
                     <button type="button" class="sound" title="Video sound">&#128263;</button>
                     <button type="button" class="music" title="Background music (M)" aria-label="Background music">&#9835;</button>
+                    <button type="button" class="maptog" title="Hide the map" aria-label="Map" aria-pressed="true">&#128506;&#65039;</button>
                     <select id="stopsel" aria-label="Jump to stop"></select>
                 </div>
             </div>
@@ -546,6 +556,7 @@
         // A stop far from the route so far (a layover abroad) is shown at the stop itself.
         function offRoute(it) { var s = stops[it[4]]; return map.distance(track[it[5]], [s.lat, s.lng]) > 100000; }
         function camera(prevStop, it, smooth) {
+            if (!mapOn) return;  // no size to pan; showMap() catches up
             var s = stops[it[4]], target = L.latLng(offRoute(it) ? [s.lat, s.lng] : track[it[5]]);
             if (prevStop !== it[4] || map.getZoom() < 12) {
                 var far = map.distance(map.getCenter(), target) > 30000;
@@ -667,6 +678,7 @@
             }
         }
         if (window.ResizeObserver) new ResizeObserver(function() {
+            if (!mapOn) return;
             var a = map.getSize(), el = map.getContainer();
             if (a.x === el.clientWidth && a.y === el.clientHeight) return;
             map.invalidateSize({ animate: false });
@@ -755,6 +767,25 @@
             else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? prevStop() : go(step(cur, -1), false); }
         });
 
+        /* map toggle */ // Hides the map so the photo gets the room; the choice is remembered, like the music.
+        var mapBtn = document.querySelector('#controls .maptog'), mapOn = true;
+        try { mapOn = localStorage.getItem('tripMap') !== 'off'; } catch (e) {}
+        function showMap(on) {
+            mapOn = on;
+            document.getElementById('main').classList.toggle('nomap', !on);
+            mapBtn.classList.toggle('off', !on);
+            mapBtn.title = on ? 'Hide the map' : 'Show the map';
+            mapBtn.setAttribute('aria-pressed', on);
+            if (!on) { map.stop(); return; }
+            map.invalidateSize({ animate: false });
+            if (cur >= 0) camera(-1, items[cur], false);
+        }
+        mapBtn.onclick = function() {
+            showMap(!mapOn);
+            try { localStorage.setItem('tripMap', mapOn ? 'on' : 'off'); } catch (e) {}
+        };
+        if (!mapOn) showMap(false);
+        /* end map toggle */
         // ---- Cover card, unless the link points at a photo ----
         var videos = items.filter(function(it) { return it[2]; }).length;
         cover.querySelector('.stats').innerHTML =
