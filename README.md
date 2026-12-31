@@ -8,6 +8,7 @@
 - [Japan 2026 photo essay](https://lpoon94087.github.io/trips/2026/essay/) — the same trip as a story in eight chapters, with history and background on each place
 - [Alaska Cruise 2026](https://lpoon94087.github.io/trips/2026/alaska-story.html) — Sep 10–19: Seattle → Ketchikan → Dawes Glacier → Juneau → Skagway → Victoria → Vancouver (photos and videos)
 - [Alaska 2026 photo essay](https://lpoon94087.github.io/trips/2026/alaska-essay/) — the same trip as a story in six chapters, with history and background on each place
+- [Alaska 2026 slideshow by Margaret](https://youtu.be/4igIpxyzXzc) — the cruise as a video on YouTube
 
 ## 2025
 

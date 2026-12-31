@@ -101,6 +101,20 @@
             #cap p { font-size: 26px; line-height: 1.35; }
             #cap .places { font-size: 24px; line-height: 1.4; gap: 2px 28px; }
         }
+        /* map toggle */
+        #controls .maptog { font-size: 16px; padding: 0 9px; }
+        #controls .maptog.off { color: #888; background-image: linear-gradient(to top right, transparent 47%, #e0523a 47%, #e0523a 53%, transparent 53%); }
+        #main.nomap #map { display: none; }
+        #main.nomap #stage { flex: 1; }
+        @media (max-width: 760px), (orientation: portrait) and (max-width: 1024px) {
+            #main.nomap #cap { flex: 1; min-height: 0; max-height: none; }
+            #main.nomap #cap .places { max-height: none; }
+            #controls .row { gap: 6px; }
+            #controls label { white-space: nowrap; }
+            #controls label span { display: none; }
+            #controls .row button { padding: 0 9px; }
+        }
+        /* end map toggle */
     </style>
 </head>
 <body>
@@ -130,7 +144,8 @@
                 <div class="row">
                     <button type="button" class="prev" title="Previous video (&larr;)">&#9664; Previous</button>
                     <button type="button" class="next" title="Next video (&rarr;)">Next &#9654;</button>
-                    <label><input type="checkbox" id="auto" checked> Play all in a row</label>
+                    <label><input type="checkbox" id="auto" checked> Play all<span> in a row</span></label>
+                    <button type="button" class="maptog" title="Hide the map" aria-label="Map" aria-pressed="true">&#128506;&#65039;</button>
                     <span id="count"></span>
                 </div>
             </div>
@@ -289,6 +304,16 @@
             }).join('') + "</ul>" : '';
         }
 
+        var mapOn = true;
+        function frameStops(fly) {
+            if (!mapOn) return;  // no size to pan; showMap() catches up
+            map.invalidateSize();
+            var b = slides[cur].stops.map(function(si) { return track[si]; });
+            // a short map (phones) has no room for wide margins
+            var pad = Math.min(70, Math.round(map.getSize().y / 4));
+            if (fly) map.flyToBounds(b, { padding: [70, pad], maxZoom: 13, duration: 1.8 });
+            else map.fitBounds(b, { padding: [70, pad], maxZoom: 13, animate: false });
+        }
         function go(i, play) {
             if (i < 0 || i >= N || i === cur) return;
             var s = slides[i], p = parts(s.date);
@@ -312,9 +337,8 @@
                 var on = s.stops.indexOf(si) >= 0;
                 m.setStyle({ fillColor: si <= k ? typeColors[stops[si].type] : '#b9bfc8', radius: on ? 9 : 6, weight: on ? 3 : 2 });
             });
-            map.invalidateSize();
             s.stops.forEach(function(si) { label(si, true); });
-            map.flyToBounds(s.stops.map(function(si) { return track[si]; }), { padding: [70, 70], maxZoom: 13, duration: 1.8 });
+            frameStops(true);
             routeTo(k);
             try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
         }
@@ -336,6 +360,24 @@
             else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
         });
 
+        /* map toggle */ // Hides the map so the video gets the room; the choice is shared with the photo slideshows.
+        var mapBtn = $('.maptog');
+        function showMap(on) {
+            mapOn = on;
+            $('#main').classList.toggle('nomap', !on);
+            mapBtn.classList.toggle('off', !on);
+            mapBtn.title = on ? 'Hide the map' : 'Show the map';
+            mapBtn.setAttribute('aria-pressed', on);
+            if (!on) { map.stop(); return; }
+            map.invalidateSize({ animate: false });
+            if (cur >= 0) frameStops(false); else map.fitBounds(track, { padding: [30, 30], animate: false });
+        }
+        mapBtn.onclick = function() {
+            showMap(!mapOn);
+            try { localStorage.setItem('tripMap', mapOn ? 'on' : 'off'); } catch (e) {}
+        };
+        try { if (localStorage.getItem('tripMap') === 'off') showMap(false); } catch (e) {}
+        /* end map toggle */
         $('.prev').disabled = true;
         $('#cover').style.backgroundImage = "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url(https://i.ytimg.com/vi/HMDpfcjFqRw/hqdefault.jpg)";
         var h = parseInt(location.hash.slice(1), 10);
