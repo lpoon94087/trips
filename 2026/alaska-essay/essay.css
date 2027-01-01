@@ -50,3 +50,4 @@ q{quotes:"\201C" "\201D";font:italic 600 1.06em/1.5 var(--min);color:var(--maple
 .row{flex-wrap:wrap;gap:20px 14px}.row .l{flex:1 0 100%}.row .p{flex:1 0 calc(50% - 7px)}#map{height:300px}.facts dl{grid-template-columns:1fr;gap:26px}
 .grid{grid-template-columns:repeat(3,1fr);gap:12px 8px}.tiles{grid-template-columns:repeat(2,1fr);gap:32px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tiles img{transition:none}}
+figcaption:empty{display:none}
